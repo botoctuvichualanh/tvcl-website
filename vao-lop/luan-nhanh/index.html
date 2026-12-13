@@ -100,37 +100,169 @@
   .khoanh.ds-o{padding:8px 8px 4px}
   .chu-thich{font-size:13px;color:var(--phu);text-align:center;margin:4px 0 10px}
   footer{text-align:center;color:var(--phu);font-size:13px;margin-top:40px;padding-top:18px;border-top:1px solid #e3ded3}
+  .bia{position:relative;overflow:hidden;background:linear-gradient(135deg,#0b3f3c 0%,#0f5e5a 60%,#16756f 100%);color:#fff;padding:30px 20px 26px}
+  .bia::before{content:"";position:absolute;inset:0;opacity:.13;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(circle at 85% 30%,#000 0,transparent 70%);-webkit-mask-image:radial-gradient(circle at 85% 30%,#000 0,transparent 70%)}
+  .bia-trong{position:relative;max-width:640px;margin:0 auto;display:flex;gap:18px;align-items:center}
+  .bia-chu{flex:1;min-width:0;text-align:left}
+  .bia .nho{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--vang);font-weight:700}
+  .bia h1{margin:8px 0 8px;font-size:25px;line-height:1.28}
+  .bia h1 em{font-style:normal;color:var(--vang)}
+  .bia p{margin:0;color:#d6e6e3;font-size:15px}
+  .bia-anh{width:118px;height:118px;margin:0 auto;border-radius:50%;overflow:hidden;border:4px solid var(--vang);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  .bia-anh img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+  .bia-phai{flex:0 0 auto;text-align:center}.bia-ky{margin-top:8px;font-size:13px;color:#cfe3df;font-weight:600}
+  .lo-trinh{position:relative;max-width:640px;margin:20px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .lo-trinh a{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;color:#fff;font-size:12.5px;font-weight:600;text-align:center;line-height:1.25}
+  .lo-trinh b{width:34px;height:34px;border-radius:50%;background:var(--vang);color:var(--xanh-dam);display:flex;align-items:center;justify-content:center;font-size:16px}
+  @media (max-width:420px){.bia h1{font-size:22px}.bia-anh{width:92px;height:92px}.lo-trinh a{font-size:11.5px}}
+  .goi-y{margin:22px 0 4px;color:var(--phu);font-size:15px;text-align:center}
+  details.buoc-lon{background:#fff;border:1px solid #ece8df;border-radius:16px;margin:14px 0;box-shadow:0 1px 3px rgba(0,0,0,.06);scroll-margin-top:10px}
+  details.buoc-lon[open]{border-color:var(--xanh);box-shadow:0 4px 16px rgba(15,94,90,.12)}
+  details.buoc-lon>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:16px}
+  details.buoc-lon>summary::-webkit-details-marker{display:none}
+  .so-lon{flex:0 0 44px;height:44px;border-radius:12px;background:var(--xanh);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .moi .so-lon{background:var(--vang);color:var(--xanh-dam)}
+  .tom{flex:1;min-width:0}
+  .tom b{display:block;font-size:17px;color:var(--xanh-dam);line-height:1.35}
+  .tom small{display:block;color:var(--phu);font-size:14px;line-height:1.45;margin-top:3px}
+  .nhan-moi{display:inline-block;background:var(--vang);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+  .mui-xuong{flex:0 0 30px;height:30px;border-radius:50%;background:var(--xanh-nhat);color:var(--xanh);display:flex;align-items:center;justify-content:center;font-size:13px;transition:transform .2s}
+  details[open] .mui-xuong{transform:rotate(180deg)}
+  .bam-mo{display:block;font-size:12.5px;color:var(--xanh);font-weight:600;margin-top:4px}
+  details[open] .bam-mo{display:none}
+  .noi-dung{padding:0 16px 18px;border-top:1px dashed #e3ded3}
+  .muc-dich{background:var(--xanh-nhat);border-left:4px solid var(--xanh);border-radius:8px;padding:10px 12px;margin:14px 0 6px;font-size:15px}
+  .muc-dich b{color:var(--xanh-dam)}
+  .anh-web{display:block;width:100%;max-width:340px;margin:8px auto 4px;border-radius:12px;border:1px solid #e3ded3;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  table.ghep{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+  table.ghep td{border-bottom:1px solid #ece8df;padding:9px 6px;vertical-align:top}
+  table.ghep td:first-child{white-space:nowrap;font-weight:700;color:var(--xanh-dam);width:1%}
+  .de-lam{display:block;color:var(--chu);font-size:14.5px;line-height:1.45;margin-top:4px}
+  .tieu-nho{font-size:16px;color:var(--xanh-dam);margin:18px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--xanh-nhat)}
+  .nhom{border-radius:14px;margin:16px 0;padding:0 14px 14px;border:2px solid;background:#fff}
+  .nhom-zalo{border-color:#b9d3ff;background:#f4f8ff}
+  .nhom-fb{border-color:#c7cff5;background:#f5f6fe}
+  .nhom-dau{display:flex;justify-content:space-between;align-items:center;margin:0 -14px 12px;padding:9px 14px;border-radius:12px 12px 0 0;color:#fff;font-weight:700;font-size:14px}
+  .nhom-zalo .nhom-dau{background:#0068ff}
+  .nhom-fb .nhom-dau{background:#3b5bdb}
+  .nhom-so{letter-spacing:.02em}
+  .nhom-nen{background:rgba(255,255,255,.22);border-radius:999px;padding:1px 10px;font-size:12.5px}
+  .nhom h3{margin:0 0 6px;font-size:17px;color:var(--xanh-dam)}
+  .nhom .dt{background:#fff}
+  .nhom .luu-y,.noi-dung>.luu-y{font-size:14px;color:var(--xanh-dam);background:var(--xanh-nhat);border-radius:8px;padding:8px 12px;margin:10px 0 0}
+  .nhom p{margin:0 0 10px}
+  .nhom-web{border-color:#bfe0d9;background:#f3faf8}
+  .nhom-web .nhom-dau{background:var(--xanh)}
+  .nhom .buoc-hinh:first-of-type{margin-top:8px}
+  .chang{display:grid;gap:8px;margin:10px 0 2px}
+  .chang div{display:grid;grid-template-columns:92px 1fr;grid-template-rows:auto auto;column-gap:10px;background:#fff;border:1px solid #d7ebe6;border-radius:10px;padding:10px 12px}
+  .chang span{grid-row:1/3;align-self:center;background:var(--vang);color:#fff;font-weight:700;font-size:13px;border-radius:8px;text-align:center;padding:6px 4px;line-height:1.3}
+  .chang b{color:var(--xanh-dam);font-size:15.5px}
+  .chang small{color:var(--phu);font-size:14px;line-height:1.4}
+  .nhom-dau{gap:8px}.nhom-nen{white-space:nowrap}
+  .canh-bao{background:#fff6e5;border:1px solid #f3d49a;border-radius:10px;padding:10px 12px;font-size:14.5px;color:#6b4a0a}
+  .canh-bao b{color:#8a5a00}
+  .ds-video{display:grid;gap:7px;margin:10px 0 12px}
+  .vd{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #d5dbf5;border-radius:10px;padding:10px 12px;text-decoration:none;color:var(--chu)}
+  .vd span{flex:0 0 74px;background:#3b5bdb;color:#fff;font-weight:700;font-size:13px;border-radius:7px;text-align:center;padding:5px 4px}
+  .vd b{flex:1;font-size:15px;font-weight:600;line-height:1.35}
+  .vd i{font-style:normal;color:#3b5bdb;font-weight:700;font-size:20px}
+  details.du-phong{border:1px dashed #b8c2ee;border-radius:10px;background:#fff;padding:0 12px}
+  details.du-phong>summary{cursor:pointer;padding:12px 0;font-weight:600;color:#3b5bdb;font-size:15px}
+  details.du-phong[open]{padding-bottom:12px}
+
 </style>
 </head>
 <body>
-
-<header>
-  <div class="nho">Bộ tộc Tử Vi Chữa Lành</div>
-  <h1>Hướng dẫn vào lớp<br>Tử Vi Luận Nhanh</h1>
-  <p>Khi mới bắt đầu vào lớp, bạn làm lần lượt 3 bước dưới đây nhé.</p>
+<header class="bia">
+  <div class="bia-trong">
+    <div class="bia-chu">
+      <div class="nho">Bộ tộc Tử Vi Chữa Lành</div>
+      <h1>Chào mừng bạn vào lớp <em style="white-space:nowrap">Tử Vi Luận Nhanh</em></h1>
+      <p>Bạn làm lần lượt 4 bước dưới đây. Bấm vào từng bước để mở hướng dẫn.</p>
+    </div>
+    <div class="bia-phai"><div class="bia-anh"><img src="https://tvcl-hoc-thuc-hanh.web.app/img/thay-nhat-manh.jpg" alt="Thầy Nhật Mạnh"></div><div class="bia-ky">Thầy Nhật Mạnh</div></div>
+  </div>
+  <nav class="lo-trinh" aria-label="4 bước vào lớp">
+    <a href="#buoc-1"><b>1</b>Vào nhóm Zalo</a>
+    <a href="#buoc-2"><b>2</b>Luyện tập</a>
+    <a href="#buoc-3"><b>3</b>Xem video</a>
+    <a href="#buoc-4"><b>4</b>Tải tài liệu</a>
+  </nav>
 </header>
-
 <div class="khung">
+  <p class="goi-y">Bấm vào từng bước để xem cách làm ▼</p>
 
-  <h2><span>Bước 1</span>Tham gia đủ 3 nhóm của khóa học</h2>
-  <p class="mo">Có tất cả 3 nhóm: 2 nhóm Zalo và 1 nhóm Facebook. Bạn bấm vào nút để tham gia.</p>
-
-  <div class="the">
-    <h3>1. Nhóm Zalo tổng của lớp Tử Vi Luận Nhanh</h3>
+  <details class="buoc-lon" id="buoc-1">
+    <summary><span class="so-lon">1</span><span class="tom"><b>Vào 2 nhóm Zalo của khóa học</b><span class="de-lam">Để làm gì: nhận thông báo lịch học, ưu đãi, sự kiện, và được admin hỗ trợ trong suốt khóa học.</span><span class="bam-mo">Bấm để xem hướng dẫn</span></span><span class="mui-xuong">▼</span></summary>
+    <div class="noi-dung">
+    <p class="mo">Có 2 nhóm Zalo. Bạn tham gia đủ cả 2. (Nhóm Facebook để xem video nằm ở bước 3.)</p>
+    <div class="nhom nhom-zalo">
+    <div class="nhom-dau"><span class="nhom-so">Nhóm 1</span><span class="nhom-nen">Zalo</span></div>
+  
+    <h3>Nhóm Zalo tổng của lớp Tử Vi Luận Nhanh</h3>
     <p>Nhóm này để thông báo lịch học lại, các ưu đãi, sự kiện dành cho học viên tất cả các khóa mới và cũ.</p>
     <p class="luu-y">Nhóm này lưu trữ lâu dài. Bạn thoát ra sẽ bỏ lỡ các quyền lợi của mình.</p>
     <a class="nut nut-chinh" href="https://zalo.me/g/ltvgth673" target="_blank" rel="noopener">Vào nhóm Zalo tổng</a>
-  </div>
-
-  <div class="the">
-    <h3>2. Nhóm Zalo lớp học</h3>
+  
+    </div>
+    <div class="nhom nhom-zalo">
+    <div class="nhom-dau"><span class="nhom-so">Nhóm 2</span><span class="nhom-nen">Zalo</span></div>
+  
+    <h3>Nhóm Zalo lớp học</h3>
     <p>Nhóm có ghi tên khóa như S19, S20, S21… <b>Admin sẽ đưa bạn vào</b>, bạn không cần tự tìm.</p>
     <p>Nhóm để trao đổi thông tin trong khóa học. Sau khóa học nhóm sẽ được xóa, học xong bạn có thể chủ động thoát nhóm.</p>
     <p class="luu-y">Trước khi lớp học diễn ra, bạn đừng tắt thông báo nhóm này nhé.</p>
-  </div>
+  
+    </div>
 
-  <div class="the">
-    <h3>3. Nhóm Facebook tài liệu video</h3>
+    </div>
+  </details>
+
+  <details class="buoc-lon moi" id="buoc-2">
+    <summary><span class="so-lon">2</span><span class="tom"><b>Luyện tập trên web học<span class="nhan-moi">MỚI</span></b><span class="de-lam">Để làm gì: vừa học lý thuyết vừa thực hành ngay trên lá số thật, web chấm đúng sai và lưu chỗ bạn đang học.</span><span class="bam-mo">Bấm để xem hướng dẫn</span></span><span class="mui-xuong">▼</span></summary>
+    <div class="noi-dung">
+    <p class="mo">Web học chia bài thành từng phần nhỏ: đọc lý thuyết tóm tắt xong là làm bài thực hành ngay trên lá số thật, web chấm đúng sai liền và tự lưu bạn đã học tới đâu.</p>
+    <div class="nhom nhom-web">
+    <div class="nhom-dau"><span class="nhom-so">Phần 1 · Nhận tài khoản</span><span class="nhom-nen">Làm 1 lần</span></div>
+    <h3>BTC tạo sẵn tài khoản cho bạn</h3>
+    <div class="buoc-hinh"><span class="so">1</span><p>Sau khi BTC xác nhận học phí, bạn nhận <b>một tin Zalo</b> có link web học, <b>email đăng nhập</b> (email bạn ghi lúc đăng ký lớp) và <b>mật khẩu</b>.</p></div>
+    <div class="buoc-hinh"><span class="so">2</span><p>Bấm nút <b>Vào web học</b> ở cuối khung này, nhập email và mật khẩu trong tin Zalo, bấm <b>Đăng nhập</b>. Web mở thẳng vào lớp.</p></div>
+    <img class="anh-web" src="https://tvcl-hoc-thuc-hanh.web.app/img/web-dang-nhap.jpg" alt="Trang đăng nhập web học">
+    <p class="luu-y">Lưu lại tin Zalo đó để lần sau đăng nhập. Muốn đổi mật khẩu hoặc quên mật khẩu: bấm <b>Quên mật khẩu</b> trên trang đăng nhập, web gửi thư đặt lại vào email của bạn (xem cả mục Thư rác).</p>
+    <p class="luu-y">Đã đóng học phí mà chưa nhận được tin Zalo, hoặc bạn đăng ký lớp trước khi form có ô email: nhắn Zalo cho BTC kèm email của bạn, BTC sẽ mở tài khoản.</p>
+    <a class="nut nut-chinh" href="https://tuvichualanh.com/thuc-hanh/" target="_blank" rel="noopener">Vào web học</a>
+    </div>
+    <div class="nhom nhom-web">
+    <div class="nhom-dau"><span class="nhom-so">Phần 2 · Video nào, chặng nào</span><span class="nhom-nen">Tra cứu</span></div>
+    <h3>Web học có 4 chặng, đi theo video</h3>
+    <p>Học xong video nào trong nhóm Facebook thì vào làm chặng tương ứng:</p>
+    <div class="chang">
+      <div><span>Video 1</span><b>Hướng dẫn</b><small>Cách học, cần chuẩn bị gì</small></div>
+      <div><span>Video 2–5</span><b>Chặng 1 · Nền tảng</b><small>12 cung, Mệnh và Thân, chính tinh và trung tinh, tam phương tứ chính</small></div>
+      <div><span>Video 6–7</span><b>Chặng 2 · Xét cát hung</b><small>Cung nào cát, cung nào hung</small></div>
+      <div><span>Video 10–11</span><b>Chặng 3 · Luận sao</b><small>14 chính tinh, cát tinh, hung tinh, tứ hóa</small></div>
+      <div><span>Video 8, 9, 12</span><b>Chặng 4 · Luận mẫu</b><small>5 bước luận, cải mệnh</small></div>
+    </div>
+    </div>
+    <div class="nhom nhom-web">
+    <div class="nhom-dau"><span class="nhom-so">Phần 3 · Cách làm bài</span><span class="nhom-nen">Mỗi lần học</span></div>
+    <h3>Mỗi lần vào học</h3>
+    <div class="buoc-hinh"><span class="so">1</span><p>Đăng nhập, bấm <b>Học tiếp</b> để quay lại đúng chỗ đang học.</p></div>
+    <div class="buoc-hinh"><span class="so">2</span><p>Đọc phần <b>lý thuyết tóm tắt</b>, rồi làm phần <b>thực hành</b> trên lá số thật.</p></div>
+    <div class="buoc-hinh"><span class="so">3</span><p>Mỗi phần thực hành bắt buộc làm <b>2 lá số</b>, các lá số sau là luyện thêm nếu bạn muốn. Làm xong phần trước thì phần sau mới mở.</p></div>
+    <a class="nut nut-chinh" href="https://tuvichualanh.com/thuc-hanh/" target="_blank" rel="noopener">Vào web học</a>
+    </div>
+    </div>
+  </details>
+
+  <details class="buoc-lon" id="buoc-3">
+    <summary><span class="so-lon">3</span><span class="tom"><b>Xem video bài học</b><span class="de-lam">Để làm gì: dành cho người thích học qua video: xem thầy hướng dẫn trực tiếp, thao tác ngay trên màn hình. Video nằm trong nhóm Facebook của lớp.</span><span class="bam-mo">Bấm để xem hướng dẫn</span></span><span class="mui-xuong">▼</span></summary>
+    <div class="noi-dung">
+    <div class="nhom nhom-fb">
+    <div class="nhom-dau"><span class="nhom-so">Phần 1 · Vào nhóm Facebook</span><span class="nhom-nen">Làm 1 lần</span></div>
+  
+    <h3>Nhóm Facebook tài liệu video</h3>
     <p>Nhóm lưu trữ các video của khóa học, bạn tra cứu bất kỳ lúc nào, lưu trữ lâu dài. Bạn cần vào nhóm này để xem video.</p>
     <p><b>Cách xin vào nhóm:</b></p>
     <div class="buoc-hinh"><span class="so">1</span><p>Bấm nút <b>Vào nhóm Facebook</b> ở cuối khung này.</p></div>
@@ -176,11 +308,31 @@
     <div class="buoc-hinh"><span class="so">5</span><p>Chờ admin duyệt là bạn vào được nhóm.</p></div>
     <p class="luu-y">Nếu bấm ✕ thoát ra mà chưa trả lời, admin sẽ không biết bạn là học viên để duyệt. Hãy trả lời đủ 2 câu rồi mới bấm Gửi.</p>
     <a class="nut nut-chinh" href="https://www.facebook.com/groups/luannhanhlasotuvi" target="_blank" rel="noopener">Vào nhóm Facebook</a>
-  </div>
-
-  <h2><span>Bước 2</span>Xem video bài học</h2>
-  <p class="mo">Video nằm trong nhóm Facebook ở trên. Sau khi được duyệt vào nhóm, bạn làm theo 4 bước, nhìn số trong hình để biết chỗ bấm:</p>
-  <div class="the">
+  
+    </div>
+    <div class="nhom nhom-fb">
+    <div class="nhom-dau"><span class="nhom-so">Phần 2 · Danh sách video</span><span class="nhom-nen">Mỗi lần học</span></div>
+    <h3>Bấm vào video để xem</h3>
+    <p class="canh-bao"><b>Nên xem trên máy tính, laptop.</b> Trên điện thoại, bấm link dễ bị lỗi (Facebook bắt đăng nhập, hoặc không mở đúng video). Nếu bị lỗi, bạn xem cách tìm video trong nhóm ngay bên dưới danh sách.</p>
+    <div class="ds-video">
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2018166845771182" target="_blank" rel="noopener"><span>Video 1</span><b>Hướng dẫn cách học qua video</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017515789169621" target="_blank" rel="noopener"><span>Video 2</span><b>Giới thiệu về Tử Vi và những ứng dụng của Tử Vi</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017517732502760" target="_blank" rel="noopener"><span>Video 3</span><b>Nội dung chính của khóa cơ bản (cung Mệnh, cung Thân)</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017516745836192" target="_blank" rel="noopener"><span>Video 4</span><b>Lập lá số đúng chuẩn lớp học, chính tinh, trung tinh, vô chính diệu</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017515409169659" target="_blank" rel="noopener"><span>Video 5</span><b>Nguyên tắc luận Tử Vi (tam phương tứ chính)</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017520269169173" target="_blank" rel="noopener"><span>Video 6</span><b>Cách xem nhanh tốt xấu của một cung (xét cát hung)</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017515829169617" target="_blank" rel="noopener"><span>Video 7</span><b>Tìm 3 cung tốt nhất, 3 cung hung nhất</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017520955835771" target="_blank" rel="noopener"><span>Video 8</span><b>5 bước luận một lá số Tử Vi</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017516169169583" target="_blank" rel="noopener"><span>Video 9</span><b>Các phương pháp cải mệnh với cung Mệnh, cung Thân</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017523289168871" target="_blank" rel="noopener"><span>Video 10A</span><b>Bắc đẩu tinh</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017524045835462" target="_blank" rel="noopener"><span>Video 10B</span><b>Nam đẩu tinh</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/2017524099168790" target="_blank" rel="noopener"><span>Video 11</span><b>16 trung tinh (cát tinh, lộc mã, tứ hóa, hung tinh)</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/1518758919045313" target="_blank" rel="noopener"><span>Video 12</span><b>Bài luận mẫu</b><i>›</i></a>
+      <a class="vd" href="https://www.facebook.com/groups/luannhanhlasotuvi/posts/1628214211433116" target="_blank" rel="noopener"><span>Video 12</span><b>Luận mẫu tài lộc, cung Tài Bạch</b><i>›</i></a>
+    </div>
+    <details class="du-phong"><summary>Bấm link bị lỗi? Xem cách tìm video trong nhóm Facebook ▾</summary>
+  <p class="mo">Sau khi được duyệt vào nhóm Facebook ở phần 1, bạn làm theo 4 bước, nhìn số trong hình để biết chỗ bấm:</p>
+  
     <div class="buoc-hinh"><span class="so">1</span><p>Mở nhóm, bấm mục <b>Đáng chú ý</b> trên hàng mục ngay dưới tên nhóm.</p></div>
     <div class="buoc-hinh"><span class="so">2</span><p>Tìm bài <b>“Hướng dẫn học tự học Tử Vi qua video dành cho người chưa biết về Tử Vi”</b>.</p></div>
     <div class="buoc-hinh"><span class="so">3</span><p>Bài viết đang thu gọn. Bấm chữ <b>Xem thêm</b> để mở hết danh sách video.</p></div>
@@ -227,9 +379,15 @@
     </div>
     <p class="chu-thich">Đây là bài hướng dẫn sau khi bấm Xem thêm.</p>
     <a class="nut nut-phu" href="https://www.facebook.com/groups/luannhanhlasotuvi" target="_blank" rel="noopener">Mở nhóm Facebook</a>
-  </div>
+  
+    </details>
+    </div>
+    </div>
+  </details>
 
-  <h2><span>Bước 3</span>Tải tài liệu của lớp</h2>
+  <details class="buoc-lon" id="buoc-4">
+    <summary><span class="so-lon">4</span><span class="tom"><b>Tải tài liệu của lớp</b><span class="de-lam">Để làm gì: có 4 file PDF để in ra, tra cứu khi luận lá số và khi làm bài.</span><span class="bam-mo">Bấm để xem hướng dẫn</span></span><span class="mui-xuong">▼</span></summary>
+    <div class="noi-dung">
   <p class="mo">Bấm vào từng file để mở trên Google Drive, rồi bấm nút tải xuống.</p>
 
   <a class="the-tai" href="https://drive.google.com/file/d/1GsvikMmpgedqllqXKtPMr8FIjjV9nPbP/view" target="_blank" rel="noopener">
@@ -245,10 +403,17 @@
     <span><b>File 4 – Luận Nhanh 5 bước</b><small>PDF · 21 MB</small></span><span class="mui">Mở ›</span>
   </a>
   <a class="nut nut-phu" href="https://drive.google.com/drive/folders/1HsKBgDZl-RzwsDW97M_GG-t3GdQK1Ipt" target="_blank" rel="noopener">Mở cả thư mục tài liệu</a>
-
+    </div>
+  </details>
   <footer>
     Bộ Tộc Tử Vi Chữa Lành<br>nơi đào tạo người luận giải tử vi theo triết lí chữa lành
   </footer>
 </div>
+<script>
+{
+document.querySelectorAll('.lo-trinh a').forEach(a=>a.addEventListener('click',()=>{const d=document.querySelector(a.getAttribute('href'));if(d)d.open=true;}));
+if(location.hash){const d=document.querySelector(location.hash);if(d&&d.tagName==='DETAILS')d.open=true;}
+}
+</script>
 </body>
 </html>

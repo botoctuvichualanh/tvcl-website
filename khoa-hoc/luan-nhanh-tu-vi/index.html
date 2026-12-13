@@ -380,6 +380,11 @@ html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d
                 <label for="phone">Số điện thoại Zalo *</label>
                 <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required>
               </div>
+              <div class="form-field">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="120" required>
+                <small style="display:block;margin:4px 0 0;font-size:14px;color:#9a3412;font-weight:600">Kiểm tra kỹ email: đây là email anh chị dùng để đăng nhập vào lớp học. Ghi sai thì sẽ không đăng nhập được.</small>
+              </div>
             </div>
             <fieldset>
               <legend>Bạn đã biết Tử Vi ở mức nào? *</legend>
@@ -450,17 +455,17 @@ window.__tvclDieuKhien=function(d){try{const m={};(d.table.rows||[]).forEach(r=>
 if(cfg.controlSheet){const s=document.createElement('script');s.src='https://docs.google.com/spreadsheets/d/'+cfg.controlSheet+'/gviz/tq?tqx=responseHandler:__tvclDieuKhien&headers=1&t='+Date.now();s.async=true;document.head.append(s);}
 // Gửi đăng ký
 const form=document.getElementById('registration-form');if(!form)return;
-const nameField=form.elements.namedItem('name'),phoneField=form.elements.namedItem('phone'),result=document.getElementById('form-result'),submit=form.querySelector('[value="dang-ky"]');
+const nameField=form.elements.namedItem('name'),phoneField=form.elements.namedItem('phone'),emailField=form.elements.namedItem('email'),result=document.getElementById('form-result'),submit=form.querySelector('[value="dang-ky"]');
 let busy=false,completed=false,pending=null;
 function show(m){result.textContent=m;result.hidden=false;}
-function validate(){nameField.setCustomValidity(nameField.value.trim()?'':'Vui lòng nhập họ và tên.');const v=phoneField.value.trim(),d=v.replace(/\D/g,'');phoneField.setCustomValidity(/^[+0-9() .-]+$/.test(v)&&d.length>=9&&d.length<=15?'':'Vui lòng nhập số điện thoại hợp lệ, từ 9 đến 15 chữ số.');}
+function validate(){nameField.setCustomValidity(nameField.value.trim()?'':'Vui lòng nhập họ và tên.');const v=phoneField.value.trim(),d=v.replace(/\D/g,'');phoneField.setCustomValidity(/^[+0-9() .-]+$/.test(v)&&d.length>=9&&d.length<=15?'':'Vui lòng nhập số điện thoại hợp lệ, từ 9 đến 15 chữ số.');const ev=emailField.value.trim();emailField.setCustomValidity(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev)?'':'Vui lòng nhập email hợp lệ, ví dụ ten@gmail.com.');}
 if(!live)document.getElementById('form-privacy').textContent='Bản xem thử: thông tin không được gửi hoặc lưu lại.';
 form.addEventListener('input',()=>{validate();if(!completed)result.hidden=true;});
 form.addEventListener('submit',async ev=>{
  ev.preventDefault();if(busy||completed)return;validate();if(!form.reportValidity())return;
  if(!live){location.assign('thanh-toan.html?ma=DEMO');return;}
  const level=(form.querySelector('[name="level"]:checked')||{}).value||'';
- const body={name:nameField.value.trim(),phone:phoneField.value.trim(),level:level,wish:'[ĐĂNG KÝ: '+offer.title+' | Học phí: 666.000đ | Chưa xác nhận thanh toán | Nguồn: trang khóa học trên website]\n'+form.elements.namedItem('wish').value.trim().slice(0,850),website:form.elements.namedItem('website').value,consent:form.elements.namedItem('consent').checked};
+ const body={name:nameField.value.trim(),phone:phoneField.value.trim(),email:emailField.value.trim(),level:level,wish:'[ĐĂNG KÝ: '+offer.title+' | Học phí: 666.000đ | Chưa xác nhận thanh toán | Nguồn: trang khóa học trên website]\n'+form.elements.namedItem('wish').value.trim().slice(0,850),website:form.elements.namedItem('website').value,consent:form.elements.namedItem('consent').checked};
  for(const k of ['utm_source','utm_medium','utm_campaign','utm_content'])body[k]=(params.get(k)||'').slice(0,200);
  const sig=JSON.stringify(body);if(!pending||pending.sig!==sig)pending={sig,id:crypto.randomUUID()};body.id=pending.id;
  const ck=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';

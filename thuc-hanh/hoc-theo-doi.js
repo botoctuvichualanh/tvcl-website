@@ -11,8 +11,18 @@ window.HocTheoDoi = (function () {
   var SU_KIEN = {
     bo_qua_ly_thuyet: 'Bỏ qua lý thuyết, vào thẳng thực hành', bam_tiep_khi_chua_lam_xong: 'Bấm đọc tiếp khi chưa làm xong bài', goi_y_hoc_lai: 'Được gợi ý học lại (sai nhiều)',
     bam_hoc_lai: 'Bấm học lại lý thuyết', xem_lai_ly_thuyet: 'Quay lại xem lý thuyết', phong_to_la_so: 'Phóng to lá số', chon_luyen_them: 'Chọn làm thêm lá số', bo_qua_luyen_them: 'Bỏ qua phần luyện thêm',
-    xem_luan_mau: 'Xem luận mẫu', mo_muc_luc: 'Mở mục lục', bam_video: 'Bấm mở video'
+    xem_luan_mau: 'Xem luận mẫu', mo_muc_luc: 'Mở mục lục', bam_video: 'Bấm mở video',
+    /* thêm 14/12: các thao tác trên trang chủ */
+    tai_tai_lieu: 'Tải tài liệu (trang chủ)', mo_muc_trang_chu: 'Mở nút video, tài liệu (trang chủ)', bam_nhac: 'Bấm vào lời nhắc (trang chủ)',
+    bam_hoc_tiep: 'Bấm Học tiếp (trang chủ)', bam_bat_dau_hoc: 'Bấm Bắt đầu học (trang chủ)', bam_lo_trinh: 'Bấm vào lộ trình (trang chủ)', xem_lop_khac: 'Xem giới thiệu lớp khác'
   };
+  /* Trang chủ (thêm 14/12): tải tài liệu, mở video chính / tham khảo. Lưu ở tien_do, khóa tvcl-lops-trang-chu */
+  var KHOA_TC = 'tvcl-lops-trang-chu', SO_FILE = 4;
+  var TEN_FILE = { '1': 'File 1 – 14 Chính Tinh', '2': 'File 2 – Trung Tinh', '3': 'File 3 – Các lưu ý', '4': 'File 4 – Luận Nhanh 5 bước' };
+  var TEN_MO = { video: 'Nút Video chính', thamkhao: 'Nút Video tham khảo', tailieu: 'Nút Tài liệu' };
+  function tc(uid) { var d = luu(uid, KHOA_TC) || {}; ['tai', 'vc', 'tk', 'mo'].forEach(function (k) { if (!d[k] || typeof d[k] !== 'object') d[k] = {}; }); return d; }
+  function dem(o) { var t = 0; Object.keys(o).forEach(function (k) { t += o[k] || 0; }); return t; }
+  function lechTk(d) { var a = dem(d.vc), b = dem(d.tk); return b > a && b >= 2; }
   var o, box, muc = null, tomTat = {}, tienDo = {}, tenDoan = {}, doanTrang = {};
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -50,26 +60,29 @@ window.HocTheoDoi = (function () {
   function tongQuan() {
     box.textContent = '';
     var hv = o.hocVien().filter(function (x) { return x.trang_thai === 'da_duyet'; });
-    var dangHoc = 0, tuanNay = 0, lau = 0, chua = 0;
+    var dangHoc = 0, tuanNay = 0, lau = 0, chua = 0, chuaTai = 0, lech = 0;
+    hv.forEach(function (x) { var d = tc(x.id); if (Object.keys(d.tai).length < SO_FILE) chuaTai++; if (lechTk(d)) lech++; });
     var rows = hv.map(function (x) {
       var t = tomTat[x.id], r = { x: x, t: t, tr: t ? truoc(t.lan_cuoi) : null, tuan: bayNgay(t) };
       if (!t && !tienDo[x.id]) chua++; else if (t) { if (r.tr && r.tr.c === 'dang') dangHoc++; if (r.tuan > 0) tuanNay++; if (r.tr && r.tr.c === 'lau') lau++; }
       return r;
     });
     var sum = el('div', 'td-sum');
-    [[hv.length, 'học viên đã duyệt'], [dangHoc, 'đang học lúc này'], [tuanNay, 'có học trong 7 ngày'], [lau, 'đã 3 ngày trở lên chưa vào'], [chua, 'chưa vào học lần nào']].forEach(function (a) {
+    [[hv.length, 'học viên đã duyệt'], [dangHoc, 'đang học lúc này'], [tuanNay, 'có học trong 7 ngày'], [lau, 'đã 3 ngày trở lên chưa vào'], [chua, 'chưa vào học lần nào'], [chuaTai, 'chưa tải đủ tài liệu'], [lech, 'xem tham khảo nhiều hơn video chính']].forEach(function (a) {
       var b = el('div', 'td-box'); b.appendChild(el('b', null, String(a[0]))); b.appendChild(el('span', null, a[1])); sum.appendChild(b);
     });
     box.appendChild(sum);
     var tabs = el('div', 'ql-tabs');
-    [['tat_ca', 'Tất cả'], ['tuan', 'Có học tuần này'], ['lau', 'Lâu chưa vào'], ['chua', 'Chưa vào lần nào']].forEach(function (a) {
+    [['tat_ca', 'Tất cả'], ['tuan', 'Có học tuần này'], ['lau', 'Lâu chưa vào'], ['chua', 'Chưa vào lần nào'], ['chua_tai', 'Chưa tải đủ tài liệu'], ['lech', 'Xem tham khảo nhiều hơn']].forEach(function (a) {
       var b = el('button', 'ql-tab' + (loc === a[0] ? ' on' : ''), a[1]); b.type = 'button';
       b.addEventListener('click', function () { loc = a[0]; tongQuan(); }); tabs.appendChild(b);
     });
+    var tt = el('button', 'ql-tab', 'Tổng thể cả lớp'); tt.type = 'button'; tt.addEventListener('click', tongThe); tabs.appendChild(tt);
     var lm = el('button', 'ql-tab', 'Tải lại số liệu'); lm.type = 'button'; lm.addEventListener('click', function () { napChung().then(tongQuan); }); tabs.appendChild(lm);
     box.appendChild(tabs);
     rows = rows.filter(function (r) {
-      if (loc === 'tuan') return r.tuan > 0; if (loc === 'lau') return r.tr && r.tr.c === 'lau'; if (loc === 'chua') return !r.t && !tienDo[r.x.id]; return true;
+      if (loc === 'tuan') return r.tuan > 0; if (loc === 'lau') return r.tr && r.tr.c === 'lau'; if (loc === 'chua') return !r.t && !tienDo[r.x.id];
+      if (loc === 'chua_tai') return Object.keys(tc(r.x.id).tai).length < SO_FILE; if (loc === 'lech') return lechTk(tc(r.x.id)); return true;
     }).sort(function (a, b) {
       var ta = a.t && a.t.lan_cuoi ? a.t.lan_cuoi.toMillis() : 0, tb = b.t && b.t.lan_cuoi ? b.t.lan_cuoi.toMillis() : 0; return tb - ta;
     });
@@ -81,6 +94,10 @@ window.HocTheoDoi = (function () {
       sub.appendChild(document.createTextNode(t ? ('Lần cuối: ' + (r.tr ? r.tr.t : '') + ' · Tổng: ' + phut(t.tong_ms) + ' · 7 ngày qua: ' + phut(r.tuan)) : tienDo[x.id] ? 'Đã có tiến độ học, chưa có số liệu thời gian (học trước khi bật theo dõi)' : 'Chưa vào học lần nào'));
       if (t && t.doan_cuoi) { sub.appendChild(el('br')); sub.appendChild(document.createTextNode('Đang dừng ở: ' + (tenDoan[t.doan_cuoi] || t.doan_cuoi))); }
       if (t && t.tra_loi) { sub.appendChild(el('br')); sub.appendChild(document.createTextNode('Trả lời đúng ' + (t.dung || 0) + '/' + t.tra_loi + ' câu (' + Math.round((t.dung || 0) * 100 / t.tra_loi) + '%)')); }
+      var dtc = tc(x.id), nTai = Object.keys(dtc.tai).length;
+      sub.appendChild(el('br'));
+      sub.appendChild(document.createTextNode('Tài liệu: ' + (nTai >= SO_FILE ? 'đã tải đủ ' + SO_FILE + ' file' : 'đã tải ' + nTai + '/' + SO_FILE + ' file') + ' · Video chính đã mở: ' + Object.keys(dtc.vc).length + ' · Video tham khảo đã mở: ' + Object.keys(dtc.tk).length));
+      if (lechTk(dtc)) { sub.appendChild(el('br')); sub.appendChild(el('b', null, '⚠ Đang xem video tham khảo nhiều hơn video chính')); }
       a.appendChild(sub); c.appendChild(a);
       var bars = el('div', 'td-bars');
       TRANG.forEach(function (tr) {
@@ -110,7 +127,7 @@ window.HocTheoDoi = (function () {
       var seenKey = {}; ev = ev.filter(function (e) { var k = e.type + '|' + e.at + '|' + (e.id || e.doan || ''); if (seenKey[k]) return false; seenKey[k] = 1; return true; });
       ev.sort(function (a, b) { return a.at - b.at; });
       if (!ev.length) { box.appendChild(el('p', 'ql-trong', 'Chưa có dữ liệu hành vi. (Dữ liệu chi tiết bắt đầu ghi từ khi học viên vào học trên web.)')); }
-      veTomTat(x, ev); veBuoiHoc(ev); veTungDoan(x, ev); veCauSai(ev); veKhac(ev);
+      veTomTat(x, ev); veTheoChang(ev); veTrangChu(x); veBuoiHoc(ev); veTungDoan(x, ev); veCauSai(ev); veKhac(ev);
     }).catch(function (e) { wait.textContent = 'Chưa tải được: ' + (e.code || e.message); });
   }
 
@@ -220,6 +237,99 @@ window.HocTheoDoi = (function () {
       vid.slice().reverse().forEach(function (e) { var r = el('tr'); r.appendChild(el('td', null, ngayGio(new Date(e.at)))); r.appendChild(el('td', null, e.video || '')); t2.appendChild(r); });
       box.appendChild(t2);
     }
+  }
+
+  /* ===== THÊM 14/12: THỜI GIAN THEO TỪNG CHẶNG, TRANG CHỦ, TỔNG THỂ CẢ LỚP ===== */
+  function trangCua(e) { return doanTrang[e.id] || e.page || ''; }
+  function thoiGianTheoChang(ev) {
+    var tg = {}; ev.forEach(function (e) { if (e.type === 'roi_doan' && e.ms > 0) { var p = trangCua(e); tg[p] = (tg[p] || 0) + Math.min(e.ms, 20 * 60000); } });
+    return tg;
+  }
+  function veThanh(rows, tong) {
+    var bars = el('div', 'td-bars');
+    rows.forEach(function (rw) {
+      var b = el('div', 'td-bar'); b.appendChild(el('span', null, rw[0]));
+      var i = el('i'), em = el('em'); em.style.width = (tong ? Math.round(rw[1] * 100 / tong) : 0) + '%'; i.appendChild(em); b.appendChild(i);
+      b.appendChild(el('span', null, rw[2])); bars.appendChild(b);
+    });
+    return bars;
+  }
+  function veTheoChang(ev) {
+    var tg = thoiGianTheoChang(ev), tong = 0; TRANG.forEach(function (tr) { tong += tg[tr[0]] || 0; });
+    if (!tong) return;
+    box.appendChild(el('h3', 'td-h2', 'Thời gian học dành cho từng chặng'));
+    box.appendChild(veThanh(TRANG.map(function (tr) { var m = tg[tr[0]] || 0; return [tr[1], m, phut(m) + (tong ? ' · ' + Math.round(m * 100 / tong) + '%' : '')]; }), tong));
+  }
+  function veTrangChu(x) {
+    var d = tc(x.id);
+    box.appendChild(el('h3', 'td-h2', 'Trang chủ: tài liệu và video'));
+    if (lechTk(d)) box.appendChild(el('p', 'td-note', '⚠ Học viên này đang mở video tham khảo nhiều hơn video chính (đã được web nhắc nên xem video chính và làm bài các chặng trước).'));
+    var tb = el('table', 'td-tb'), hr = el('tr'); ['Tài liệu', 'Đã tải chưa'].forEach(function (h) { hr.appendChild(el('th', null, h)); }); tb.appendChild(hr);
+    Object.keys(TEN_FILE).forEach(function (k) { var r = el('tr'); r.appendChild(el('td', null, TEN_FILE[k])); r.appendChild(el('td', null, d.tai[k] ? 'Đã tải lúc ' + ngayGio(new Date(d.tai[k])) : 'Chưa tải')); tb.appendChild(r); });
+    box.appendChild(tb);
+    var t2 = el('table', 'td-tb'), h2 = el('tr'); ['Loại video', 'Số video đã mở', 'Tổng số lần bấm', 'Các video đã mở'].forEach(function (h) { h2.appendChild(el('th', null, h)); }); t2.appendChild(h2);
+    [['Video chính', d.vc, 'Video '], ['Video tham khảo', d.tk, 'Bài ']].forEach(function (a) {
+      var r = el('tr'); r.appendChild(el('td', null, a[0])); r.appendChild(el('td', null, String(Object.keys(a[1]).length))); r.appendChild(el('td', null, String(dem(a[1]))));
+      r.appendChild(el('td', null, Object.keys(a[1]).map(function (k) { return a[2] + k + (a[1][k] > 1 ? ' (' + a[1][k] + ' lần)' : ''); }).join(', ') || '–')); t2.appendChild(r);
+    });
+    box.appendChild(t2);
+    var mo = Object.keys(d.mo); if (mo.length) box.appendChild(el('p', 'td-note', 'Số lần mở nút: ' + mo.map(function (k) { return (TEN_MO[k] || k) + ' ' + d.mo[k]; }).join(' · ')));
+  }
+
+  /* Tổng thể cả lớp: cộng dồn từ dữ liệu từng học viên (không thay các bảng cũ) */
+  function tongThe() {
+    box.textContent = '';
+    var back = el('button', 'td-back', '← Về danh sách'); back.type = 'button'; back.addEventListener('click', tongQuan); box.appendChild(back);
+    box.appendChild(el('h2', 'td-h2', 'Tổng thể cả lớp'));
+    var hv = o.hocVien().filter(function (x) { return x.trang_thai === 'da_duyet'; });
+    /* phần 1: trang chủ (đọc ngay từ tiến độ) */
+    var file = {}, vc = {}, tk = {}, duTai = 0, lech = 0, coVc = 0, coTk = 0;
+    hv.forEach(function (x) {
+      var d = tc(x.id); Object.keys(d.tai).forEach(function (k) { file[k] = (file[k] || 0) + 1; }); if (Object.keys(d.tai).length >= SO_FILE) duTai++;
+      Object.keys(d.vc).forEach(function (k) { vc[k] = (vc[k] || 0) + 1; }); Object.keys(d.tk).forEach(function (k) { tk[k] = (tk[k] || 0) + 1; });
+      if (Object.keys(d.vc).length) coVc++; if (Object.keys(d.tk).length) coTk++; if (lechTk(d)) lech++;
+    });
+    var sum = el('div', 'td-sum');
+    [[hv.length, 'học viên đã duyệt'], [duTai, 'đã tải đủ tài liệu'], [coVc, 'đã mở video chính'], [coTk, 'đã mở video tham khảo'], [lech, 'xem tham khảo nhiều hơn video chính']].forEach(function (a) {
+      var b = el('div', 'td-box'); b.appendChild(el('b', null, String(a[0]))); b.appendChild(el('span', null, a[1])); sum.appendChild(b);
+    });
+    box.appendChild(sum);
+    box.appendChild(el('h3', 'td-h2', 'Tài liệu: số người đã tải từng file'));
+    box.appendChild(veThanh(Object.keys(TEN_FILE).map(function (k) { return [TEN_FILE[k], file[k] || 0, (file[k] || 0) + '/' + hv.length + ' người']; }), hv.length));
+    function topVideo(tieuDe, o2, tien) {
+      var ks = Object.keys(o2).sort(function (a, b) { return o2[b] - o2[a]; }).slice(0, 12); if (!ks.length) return;
+      box.appendChild(el('h3', 'td-h2', tieuDe));
+      box.appendChild(veThanh(ks.map(function (k) { return [tien + k, o2[k], o2[k] + ' người']; }), hv.length));
+    }
+    topVideo('Video chính được mở nhiều nhất', vc, 'Video ');
+    topVideo('Video tham khảo được mở nhiều nhất', tk, 'Bài ');
+    /* phần 2: thời gian theo chặng và từng đoạn (đọc hành vi từng người) */
+    var wait = el('p', 'ql-trong', 'Đang tính thời gian học của cả lớp…'); box.appendChild(wait);
+    Promise.all(hv.map(function (x) {
+      return o.db.collection('hanh_vi').doc(x.id).collection('lo').orderBy('luc', 'desc').limit(300).get()
+        .then(function (snap) { var ev = [], k = {}; snap.docs.forEach(function (d) { (d.data().su_kien || []).forEach(function (e) { var kk = e.type + '|' + e.at + '|' + (e.id || ''); if (!k[kk]) { k[kk] = 1; ev.push(e); } }); }); return ev; })
+        .catch(function () { return []; });
+    })).then(function (ds) {
+      wait.remove();
+      var tg = {}, doan = {}, nguoiDoan = {}, tong = 0, coHoc = 0;
+      ds.forEach(function (ev) {
+        var t1 = thoiGianTheoChang(ev), co = false;
+        Object.keys(t1).forEach(function (p) { tg[p] = (tg[p] || 0) + t1[p]; tong += t1[p]; if (t1[p]) co = true; });
+        if (co) coHoc++;
+        var my = {}; ev.forEach(function (e) { if (e.type === 'roi_doan' && e.id && e.ms > 0) my[e.id] = (my[e.id] || 0) + Math.min(e.ms, 20 * 60000); });
+        Object.keys(my).forEach(function (id) { doan[id] = (doan[id] || 0) + my[id]; nguoiDoan[id] = (nguoiDoan[id] || 0) + 1; });
+      });
+      box.appendChild(el('h3', 'td-h2', 'Thời gian cả lớp dành cho từng chặng'));
+      if (!tong) { box.appendChild(el('p', 'ql-trong', 'Chưa có số liệu thời gian.')); return; }
+      box.appendChild(el('p', 'td-note', 'Tổng ' + phut(tong) + ' của ' + coHoc + ' người có số liệu. Mỗi đoạn tính tối đa 20 phút một lần vào.'));
+      box.appendChild(veThanh(TRANG.map(function (tr) { var m = tg[tr[0]] || 0; return [tr[1], m, phut(m) + ' · ' + Math.round(m * 100 / tong) + '%']; }), tong));
+      var ks = Object.keys(doan).sort(function (a, b) { return doan[b] / nguoiDoan[b] - doan[a] / nguoiDoan[a]; }).slice(0, 15);
+      box.appendChild(el('h3', 'td-h2', 'Các đoạn học viên ở lâu nhất (trung bình mỗi người)'));
+      var t3 = el('table', 'td-tb'), h3 = el('tr'); ['Đoạn', 'Chặng', 'Trung bình mỗi người', 'Số người'].forEach(function (h) { h3.appendChild(el('th', null, h)); }); t3.appendChild(h3);
+      var tenTr = {}; TRANG.forEach(function (tr) { tenTr[tr[0]] = tr[1]; });
+      ks.forEach(function (id) { var r = el('tr'); r.appendChild(el('td', null, tenDoan[id] || id)); r.appendChild(el('td', null, tenTr[doanTrang[id]] || '')); r.appendChild(el('td', null, phut(doan[id] / nguoiDoan[id]))); r.appendChild(el('td', null, String(nguoiDoan[id]))); t3.appendChild(r); });
+      box.appendChild(t3);
+    });
   }
 
   return {

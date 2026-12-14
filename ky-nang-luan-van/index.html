@@ -44,7 +44,6 @@ img{display:block;max-width:100%}
 </style>
 <header class="top"><div class="wrap">
   <a class="brand" href="https://tuvichualanh.com/"><img src="/assets/img/logo.png" alt="" width="40" height="40">Bộ tộc Tử Vi Chữa Lành</a>
-  <a class="link" href="#dang-ky" data-open>Đăng ký</a>
 </div></header>
 
 <style>
@@ -83,7 +82,7 @@ img{display:block;max-width:100%}
     <ul class="meta hero-list"><li>Tử Vi Chữa Lành (TVCL)</li><li>Bí Kíp</li><li>Luận Vận Hạn</li><li>Tình Duyên</li><li>Nâng Cao</li><li>Tài Lộc</li></ul>
     <p class="meta">Học viên lớp Luận Nhanh (lớp S): học phí <strong>2.000.000đ</strong></p>
     <p class="meta"><strong>Lớp chỉ tổ chức một lần, không có học lại.</strong></p>
-    <div class="btns"><a class="btn" href="#dang-ky" data-open>Đăng ký giữ chỗ</a><a class="btn ghost" href="#hoc-phi">Xem học phí</a></div>
+    <div class="btns"><span class="btn ghost" style="cursor:default">Lớp đã đóng đăng ký</span></div>
   </div>
   <figure class="portrait" style="margin:0">
     <img src="/assets/img/thay-quan-trung.png" alt="Thầy Quán Trung">
@@ -204,134 +203,18 @@ dialog.dk::backdrop{background:#0b1226b3}
 </style>
 <section class="band" id="dang-ky"><div class="wrap">
   <div class="cta">
-    <h2>Đăng ký giữ chỗ</h2>
-    <p>Điền họ tên, số Zalo và lớp bạn đã học. Bấm Đăng ký xong, trang hiện ngay số tiền cần chuyển và số tài khoản.</p>
-    <button class="btn" type="button" data-open>Đăng ký ngay</button>
+    <h2>Lớp đã đóng đăng ký</h2>
+    <p>Lớp Thực Hành Luận Vận Hạn 2027 đã đóng đăng ký, không nhận thêm người. Nếu cần hỗ trợ, bạn nhắn Zalo Ban tổ chức 0823 991 491.</p>
   </div>
 </div></section>
 
-<dialog class="dk" id="dk" aria-labelledby="dk-title">
-  <div class="dk-head"><div><b id="dk-title">Đăng ký lớp Thực Hành Luận Vận Hạn 2027</b><div class="dk-steps" id="dk-step">Bước 1/2: điền thông tin</div></div><button class="x" type="button" id="dk-close" aria-label="Đóng">&times;</button></div>
-  <div class="dk-body">
-    <div id="step1">
-      <form id="f" novalidate style="position:relative">
-      <label>Họ và tên<input type="text" id="ten" autocomplete="name" required></label>
-      <label>Số điện thoại Zalo<input type="tel" id="sdt" inputmode="tel" autocomplete="tel" required></label>
-      <fieldset><legend>Bạn đã học lớp nào của Bộ tộc?</legend>
-        <label class="chk"><input type="checkbox" name="lop" value="TVCL">Tử Vi Chữa Lành (TVCL)</label>
-        <label class="chk"><input type="checkbox" name="lop" value="BK">Bí Kíp</label>
-        <label class="chk"><input type="checkbox" name="lop" value="VH">Luận Vận Hạn</label>
-        <label class="chk"><input type="checkbox" name="lop" value="TD">Tình Duyên</label>
-        <label class="chk"><input type="checkbox" name="lop" value="NC">Nâng Cao</label>
-        <label class="chk"><input type="checkbox" name="lop" value="TL">Tài Lộc</label>
-        <label class="chk"><input type="checkbox" name="lop" value="S">Luận Nhanh (lớp S, lớp cơ bản)</label>
-      </fieldset>
-      <label>Khóa bạn đã học <span class="hint">Không bắt buộc, ví dụ: K15</span><input type="text" id="khoa"></label>
-      <input type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
-      <p class="hint">Lớp chỉ tổ chức một lần, không có học lại.</p>
-      <p class="err" id="err" role="alert"></p>
-      <button class="btn" type="submit" id="send">Đăng ký</button>
-    </form>
-    </div>
-    <div id="step2" hidden>
-      <div class="pay" id="pay" aria-live="polite">
-      <p id="demo" hidden style="background:#7a2b1f;color:#fff6e8;border-radius:6px;padding:6px 10px;font-size:14px;margin-bottom:10px"></p>
-      <h3>Thông tin chuyển khoản</h3>
-      <p class="wait" id="wait">Điền form bên cạnh, số tiền cần chuyển sẽ hiện ở đây.</p>
-      
-      <div id="paybox" hidden>
-        <p>Số tiền cần chuyển</p>
-        <p class="total" id="total"></p>
-        <p id="breakdown" style="font-size:15px;color:#b9bccb"></p>
-        <dl>
-          <dt>Ngân hàng</dt><dd>ACB</dd>
-          <dt>Chủ tài khoản</dt><dd>CHI NHAT MANH</dd>
-          <dt>Số tài khoản</dt><dd id="stk">49693017</dd>
-          <dt>Nội dung</dt><dd id="nd"></dd>
-        </dl>
-        <button class="btn copy" type="button" id="copy">Chép số tài khoản</button>
-        <img src="/xem-van-2027/bank-qr.png" alt="Mã QR chuyển khoản ACB CHI NHAT MANH">
-        <p style="margin-top:12px"><b>Chuyển khoản và đăng ký xong, bạn nhắn tin cho Zalo Ban tổ chức</b> <b style="white-space:nowrap">0823 991 491</b> kèm ảnh chuyển khoản nhé.</p><p style="margin-top:10px"><a class="btn" href="https://zalo.me/0823991491">Nhắn Zalo Ban tổ chức</a></p>
-      </div>
-    </div>
-    </div>
-  </div>
-</dialog>
+
 
 <footer style="background:var(--deep);color:#d9d3c4;font-size:15px"><div class="wrap" style="padding-block:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between">
   <span>Bộ tộc Tử Vi Chữa Lành</span>
   <span>Zalo tư vấn: 0823 991 491</span>
 </div></footer>
 
-<script>
-window.KNVH_CONFIG = {endpoint: "https://script.google.com/macros/s/AKfycby_OPstY82ATGDZs2qhoMmy6b8KIjBnCMs4FvJseDavGGDUzyRDz_MUXvVNt5vX_DTEdg/exec"};
-{
-const CAM_KET = 579000, HOC_PHI_S = 2000000;
-const fmt = n => n.toLocaleString('vi-VN') + 'đ';
-const $ = id => document.getElementById(id);
-const f = $('f'), err = $('err');
-const TEN = {TVCL:'Tử Vi Chữa Lành (TVCL)',BK:'Bí Kíp',VH:'Luận Vận Hạn',TD:'Tình Duyên',NC:'Nâng Cao',TL:'Tài Lộc',S:'Luận Nhanh (lớp S)'};
-function showPay(mienPhi, sdt){
-  const tien = mienPhi ? CAM_KET : HOC_PHI_S;
-  $('total').textContent = fmt(tien);
-  $('breakdown').textContent = mienPhi ? 'Học phí: miễn phí · Phí cam kết: ' + fmt(CAM_KET) + ', hoàn lại khi hoàn thành khóa' : 'Học phí lớp Thực Hành Luận Vận Hạn 2027';
-  $('nd').textContent = 'KNVH ' + sdt;
-  $('wait').hidden = true; $('paybox').hidden = false;
-  $('step1').hidden = true; $('step2').hidden = false; $('dk-step').textContent = 'Bước 2/2: chuyển khoản';
-  $('dk').scrollTop = 0; document.querySelector('.dk-body').scrollTop = 0;
-  return tien;
-}
-f.addEventListener('submit', async e => {
-  e.preventDefault();
-  const ten = $('ten').value.trim();
-  const sdt = $('sdt').value.replace(/\D/g, '');
-  const lop = [...f.querySelectorAll('input[name=lop]:checked')].map(x => x.value);
-  if (!ten) { err.textContent = 'Bạn điền họ tên giúp Ban tổ chức nhé.'; return; }
-  if (sdt.length < 9 || sdt.length > 12) { err.textContent = 'Số điện thoại Zalo chưa đúng.'; return; }
-  if (!lop.length) { err.textContent = 'Bạn chọn lớp đã học ở Bộ tộc.'; return; }
-  err.textContent = '';
-  const mienPhi = lop.some(x => x !== 'S');
-  const ep = window.KNVH_CONFIG.endpoint;
-  if (ep) {
-    const btn = $('send'); btn.disabled = true; btn.textContent = 'Đang gửi...';
-    try {
-      const r = await fetch(ep, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({
-        hoTen: ten, sdt, lop: lop.map(x => TEN[x]).join(', '), khoa: $('khoa').value.trim(),
-        loai: mienPhi ? 'Miễn phí (đóng cam kết)' : 'Lớp S (đóng học phí)', soTien: mienPhi ? CAM_KET : HOC_PHI_S,
-        noiDung: 'KNVH ' + sdt, website: $('website').value })});
-      const j = await r.json();
-      if (!j.ok) throw new Error(j.error || 'loi');
-    } catch (x) {
-      btn.disabled = false; btn.textContent = 'Đăng ký';
-      err.textContent = 'Chưa gửi được đăng ký. Bạn thử lại, hoặc nhắn Zalo Ban tổ chức 0823 991 491.'; return;
-    }
-    btn.textContent = 'Đã đăng ký';
-  }
-  showPay(mienPhi, sdt);
-});
-const dk = $('dk');
-function openDk(){ if (dk.open) return; if (dk.showModal) dk.showModal(); else dk.setAttribute('open',''); }
-function resetDk(){ $('step1').hidden = false; $('step2').hidden = true; $('demo').hidden = true; $('dk-step').textContent = 'Bước 1/2: điền thông tin'; }
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); resetDk(); openDk(); setTimeout(() => $('ten').focus(), 50); }));
-$('dk-close').addEventListener('click', () => { dk.close ? dk.close() : dk.removeAttribute('open'); if (/^#xem-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); });
-dk.addEventListener('click', e => { if (e.target === dk) $('dk-close').click(); });
-function demo(){
-  const h = location.hash;
-  if (h !== '#xem-mien-phi' && h !== '#xem-lop-s') return;
-  const mp = h === '#xem-mien-phi';
-  $('ten').value = 'Nguyễn Văn A'; $('sdt').value = '0901234567';
-  f.querySelectorAll('input[name=lop]').forEach(x => x.checked = mp ? x.value === 'TL' : x.value === 'S');
-  openDk(); showPay(mp, '0901234567');
-  $('demo').hidden = false;
-  $('demo').textContent = 'Màn hình xem thử sau khi bấm Đăng ký (' + (mp ? 'học viên được miễn phí, ví dụ lớp Tài Lộc' : 'học viên lớp S') + '). Tên và số điện thoại là ví dụ.';
-}
-demo(); addEventListener('hashchange', demo);
-document.querySelectorAll('a[href^="#xem-"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); history.replaceState(null, '', a.getAttribute('href')); demo(); }));
-$('copy').addEventListener('click', async e => {
-  try { await navigator.clipboard.writeText('49693017'); e.target.textContent = 'Đã chép'; }
-  catch (_) { e.target.textContent = 'Không chép được, bạn ghi tay giúp'; }
-});
-}
-</script>
+
 </body>
 </html>

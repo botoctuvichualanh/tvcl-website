@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nhận lá số Tử Vi · Tử Vi Chữa Lành</title>
+<link rel="icon" href="/assets/img/logo.png">
+<meta property="og:title" content="Nhận lá số Tử Vi của bạn · Tử Vi Chữa Lành">
+<meta property="og:description" content="Điền ngày giờ sinh, page lập lá số và gửi bạn ngay trong Messenger.">
+<meta property="og:image" content="https://tuvichualanh.com/assets/img/logo.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef4f7;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2b30;font-size:16px;line-height:1.5}
+.w{max-width:460px;margin:0 auto;padding:18px 14px 40px}
+.c{background:#fff;border-radius:16px;box-shadow:0 6px 26px rgba(15,60,70,.10);padding:22px 18px}
+.lg{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lg img{width:46px;height:46px}
+.lg b{display:block;font-size:15px}.lg small{color:#4f5f66;font-size:13px}
+h1{font-size:21px;margin:4px 0 6px;color:#0f5e6e}
+p.s{color:#4f5f66;margin:0 0 14px;font-size:15px}
+label{display:block;margin:0 0 12px}
+label>span{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #cbdde6;border-radius:10px;background:#fff;color:inherit}
+input:focus,select:focus{outline:none;border-color:#0f5e6e;box-shadow:0 0 0 3px rgba(15,94,110,.15)}
+.r3{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+.ch{display:flex;gap:8px}
+.ch label{flex:1;margin:0;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid #cbdde6;border-radius:10px;padding:10px;font-size:15px;cursor:pointer}
+.ch input{width:auto;margin:0}
+.ch label:has(input:checked){border-color:#0f5e6e;background:#e0f0f3;font-weight:600}
+.f{margin-bottom:12px}.f>span{display:block;font-weight:600;font-size:14px;margin-bottom:5px}
+button{display:block;width:100%;font:inherit;font-size:16px;font-weight:700;padding:13px;border:0;border-radius:11px;background:#0f5e6e;color:#fff;cursor:pointer;margin-top:6px}
+button:disabled{opacity:.6;cursor:wait}
+.err{background:#fdecea;color:#8a2525;border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:14.5px}
+.hide{display:none}
+.ok{text-align:center}.ok .ic{font-size:42px}
+a.bt{display:block;text-align:center;text-decoration:none;font-weight:700;padding:13px;border-radius:11px;background:#0f5e6e;color:#fff;margin:12px 0 8px}
+a.ph{background:#fff;color:#0f5e6e;border:1.5px solid #0f5e6e}
+.nho{font-size:13px;color:#6b7a80;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="w"><div class="c">
+  <div class="lg"><img src="/assets/img/logo.png" alt="Logo Tử Vi Chữa Lành"><span><b>Tử Vi Chữa Lành</b><small>Luận Lá Số Tử Vi Chữa Lành</small></span></div>
+  <div id="buoc1">
+    <h1>Nhận lá số Tử Vi của bạn</h1>
+    <p class="s">Điền ngày giờ sinh, page sẽ lập lá số và gửi bạn đọc vài nét chính ngay trong Messenger.</p>
+    <div id="loi" class="err hide" role="alert"></div>
+    <form id="f" novalidate>
+      <label><span>Họ và tên</span><input id="ten" autocomplete="name" maxlength="60"></label>
+      <div class="f"><span>Page nên gọi bạn là</span><div class="ch"><label><input type="radio" name="xh" value="anh">Anh</label><label><input type="radio" name="xh" value="chị">Chị</label></div></div>
+      <div class="f"><span>Giới tính (để lập lá số)</span><div class="ch"><label><input type="radio" name="gt" value="nam">Nam</label><label><input type="radio" name="gt" value="nu">Nữ</label></div></div>
+      <div class="f"><span>Ngày sinh</span><div class="r3">
+        <input id="ngay" inputmode="numeric" placeholder="Ngày" maxlength="2">
+        <input id="thang" inputmode="numeric" placeholder="Tháng" maxlength="2">
+        <input id="nam" inputmode="numeric" placeholder="Năm (vd 1985)" maxlength="4"></div></div>
+      <div class="f"><span>Ngày sinh trên là lịch</span><div class="ch"><label><input type="radio" name="lich" value="duong" checked>Dương lịch</label><label><input type="radio" name="lich" value="am">Âm lịch</label></div></div>
+      <label><span>Giờ sinh</span><select id="gio">
+        <option value="">Chọn giờ sinh</option>
+        <option value="1">Tý (23h–1h)</option><option value="2">Sửu (1h–3h)</option><option value="3">Dần (3h–5h)</option>
+        <option value="4">Mão (5h–7h)</option><option value="5">Thìn (7h–9h)</option><option value="6">Tỵ (9h–11h)</option>
+        <option value="7">Ngọ (11h–13h)</option><option value="8">Mùi (13h–15h)</option><option value="9">Thân (15h–17h)</option>
+        <option value="10">Dậu (17h–19h)</option><option value="11">Tuất (19h–21h)</option><option value="12">Hợi (21h–23h)</option>
+      </select></label>
+      <label><span>Số điện thoại Zalo</span><input id="sdt" type="tel" inputmode="tel" maxlength="15" autocomplete="tel"></label>
+      <label><span>Email (để nhận lớp tự học page tặng)</span><input id="email" type="email" inputmode="email" autocomplete="email"></label>
+      <button id="gui" type="submit">Nhận lá số</button>
+      <p class="nho">Thông tin chỉ dùng để lập lá số và gửi lớp tự học cho bạn. Page không chia sẻ cho ai khác.</p>
+    </form>
+  </div>
+  <div id="buoc2" class="ok hide">
+    <div class="ic">🌿</div>
+    <h1 id="chao">Lá số của bạn đã sẵn sàng</h1>
+    <p class="s" id="loi2">Bấm nút dưới để xem lá số. Page sẽ nhắn bạn vài nét chính trong Messenger ngay bây giờ.</p>
+    <a id="mo" class="bt" href="#" target="_blank" rel="noopener">Xem lá số của tôi</a>
+    <a class="bt ph" href="https://m.me/1425074807353588">Quay lại Messenger</a>
+  </div>
+</div></div>
+<script>
+(function () {
+  var MAY_CHU = 'https://script.google.com/macros/s/AKfycbzcV1xRRILc4gcuc7neQ7xeqt5Ndrl1rWEUD5CGxQEgAlqkLbiZJrVtmNgP586p6AQ0/exec';
+  var q = new URLSearchParams(location.search), psid = (q.get('m') || '').replace(/\D/g, ''), nguon = (q.get('nguon') || '').slice(0, 60);
+  var $ = function (id) { return document.getElementById(id); };
+  var chon = function (n) { var x = document.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ''; };
+  function bao(t) { $('loi').textContent = t; $('loi').classList.remove('hide'); $('loi').scrollIntoView({ block: 'center' }); }
+  $('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = { viec: 'nhan_form', psid: psid, nguon: nguon, ten: $('ten').value.trim(), xung_ho: chon('xh'), gioi_tinh: chon('gt'),
+      ngay: +$('ngay').value, thang: +$('thang').value, nam: +$('nam').value, lich: chon('lich'), gio: +$('gio').value,
+      sdt: $('sdt').value.trim(), email: $('email').value.trim() };
+    if (d.ten.length < 2) return bao('Bạn nhập họ và tên giúp page.');
+    if (!d.xung_ho) return bao('Bạn chọn Anh hoặc Chị để page gọi cho đúng.');
+    if (!d.gioi_tinh) return bao('Bạn chọn giới tính để lập lá số.');
+    if (!(d.ngay >= 1 && d.ngay <= 31 && d.thang >= 1 && d.thang <= 12 && d.nam >= 1920 && d.nam <= 2025)) return bao('Ngày sinh chưa đúng. Ví dụ: 5 / 8 / 1985.');
+    if (!d.gio) return bao('Bạn chọn giờ sinh giúp page.');
+    if (d.sdt.replace(/\D/g, '').length < 9) return bao('Số điện thoại Zalo chưa đúng.');
+    if (!/^\S+@\S+\.\S+$/.test(d.email)) return bao('Email chưa đúng dạng.');
+    $('loi').classList.add('hide'); $('gui').disabled = true; $('gui').textContent = 'Đang lập lá số…';
+    fetch(MAY_CHU, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.loi || 'Chưa lập được lá số');
+        var goi = (d.xung_ho === 'anh' ? 'Anh ' : 'Chị ') + d.ten.split(' ').pop();
+        $('chao').textContent = r.da_co ? goi + ' đã nhận lá số rồi' : 'Lá số của ' + goi + ' đã sẵn sàng';
+        if (r.da_co) $('loi2').textContent = 'Mỗi tài khoản nhận một lá số. Bấm nút dưới để xem lại lá số đã lập.';
+        $('mo').href = r.link;
+        $('buoc1').classList.add('hide'); $('buoc2').classList.remove('hide'); window.scrollTo(0, 0);
+      })
+      .catch(function (e) { $('gui').disabled = false; $('gui').textContent = 'Nhận lá số'; bao((e && e.message ? e.message : 'Mạng chập chờn') + '. Bạn thử lại giúp page, hoặc nhắn page để được hỗ trợ.'); });
+  });
+})();
+</script>
+</body>
+</html>

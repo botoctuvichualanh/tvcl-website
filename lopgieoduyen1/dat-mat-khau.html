@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Tạo mật khẩu vào lớp · Tử Vi Chữa Lành</title>
+<link rel="icon" href="/assets/img/logo.png">
+<link rel="stylesheet" href="https://tvcl-lop-tang.web.app/gd/index.css">
+</head>
+<body>
+<div class="hc-wrap"><div class="hc-card">
+<div class="hc-logo"><img src="/assets/img/logo.png" alt="Logo Tử Vi Chữa Lành" width="52" height="52"><span><strong>Tử Vi Chữa Lành</strong>Lớp tặng · Tự học Tử Vi</span></div>
+<div id="o"><div class="hc-spin"></div><p class="hc-sub" style="text-align:center">Đang mở…</p></div>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search), ma = q.get('oobCode') || '', mode = q.get('mode') || '', LOP = '/lopgieoduyen1/';
+  /* Loại thư khác (xác minh email, đổi email): giao lại cho trang gốc của Firebase */
+  if (mode && mode !== 'resetPassword') { location.replace('https://tvcl-lop-tang.firebaseapp.com/__/auth/action' + location.search); return; }
+  var o = document.getElementById('o');
+  function h(t, a, k) { var e = document.createElement(t); Object.keys(a || {}).forEach(function (x) { if (x === 'text') e.textContent = a[x]; else if (x === 'bam') e.addEventListener(t === 'form' ? 'submit' : 'click', a[x]); else e.setAttribute(x, a[x]); }); (k || []).forEach(function (c) { e.appendChild(c); }); return e; }
+  function ve(ds) { o.textContent = ''; ds.forEach(function (x) { o.appendChild(x); }); }
+  function bao(b, t, ok) { b.className = ok ? 'hc-ok' : 'hc-err'; b.textContent = t; }
+  function loi(e) {
+    return { 'auth/weak-password': 'Mật khẩu cần ít nhất 6 ký tự.', 'auth/network-request-failed': 'Mạng đang chập chờn. Anh chị kiểm tra mạng rồi bấm lại.',
+      'auth/too-many-requests': 'Thử nhiều lần quá. Anh chị đợi vài phút rồi thử lại.', 'auth/invalid-email': 'Email chưa đúng dạng.' }[(e && e.code) || ''] || 'Chưa làm được. Anh chị thử lại, nếu vẫn lỗi thì nhắn page nhé.';
+  }
+  function hetHan(e) { return /expired-action-code|invalid-action-code/.test((e && e.code) || ''); }
+  var PAGE = function () { return h('div', { class: 'hc-links' }, [h('a', { class: 'hc-lk', href: LOP, text: 'Đã có mật khẩu? Vào lớp' }), h('a', { class: 'hc-lk', href: 'https://m.me/1425074807353588', text: 'Cần giúp? Nhắn page' })]); };
+
+  firebase.initializeApp({ apiKey: 'AIzaSyAHFfMYNjp55vwEmo7NfQZk_eRJq6g7bWk', authDomain: 'tvcl-lop-tang.firebaseapp.com', projectId: 'tvcl-lop-tang', appId: '1:335299435152:web:ec19d21a9453dd3f5dd615' });
+  var auth = firebase.auth(); auth.languageCode = 'vi';
+
+  /* Link hết hạn hoặc đã dùng: xin thư mới ngay tại đây */
+  function xinThuMoi(coMa) {
+    var em = h('input', { type: 'email', autocomplete: 'email', inputmode: 'email' }), b = h('div', { class: 'hc-err hc-hide', role: 'alert' }), n = h('button', { class: 'hc-btn', type: 'submit', text: 'Gửi thư mới' });
+    ve([h('h1', { text: coMa ? 'Link này đã dùng hoặc hết hạn' : 'Tạo mật khẩu vào lớp' }),
+      h('p', { class: 'hc-sub', text: (coMa ? 'Nếu đã tạo mật khẩu rồi, anh chị bấm "Vào lớp" bên dưới. Nếu chưa, ' : 'Anh chị ') + 'nhập email đã gửi cho page để nhận thư mới.' }),
+      h('form', { novalidate: '', bam: function (ev) {
+        ev.preventDefault(); var e = em.value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(e)) return bao(b, 'Email chưa đúng dạng.');
+        n.disabled = true; n.textContent = 'Đang gửi…';
+        auth.sendPasswordResetEmail(e).then(function () { bao(b, 'Đã gửi. Anh chị mở thư mới nhất từ Tử Vi Chữa Lành, xem cả mục Thư rác nhé.', true); }).catch(function (x) { bao(b, loi(x)); }).then(function () { n.disabled = false; n.textContent = 'Gửi lại'; });
+      } }, [b, h('label', { class: 'hc-f' }, [h('span', { text: 'Email' }), em]), n]), PAGE()]);
+  }
+
+  function xong(email, mk) {
+    ve([h('h1', { text: 'Đã tạo mật khẩu xong' }), h('p', { class: 'hc-sub', text: 'Đang đưa anh chị vào lớp. Nếu trang không tự chuyển, bấm nút dưới đây.' }), h('a', { class: 'hc-btn', href: LOP, text: 'Vào lớp học', style: 'display:block;text-align:center;text-decoration:none' })]);
+    auth.signInWithEmailAndPassword(email, mk).then(function () { location.replace(LOP); }).catch(function () {});
+  }
+
+  if (!ma) return xinThuMoi(false);
+  (function mo() {
+    auth.verifyPasswordResetCode(ma).then(function (email) {
+      var pw = h('input', { type: 'password', autocomplete: 'new-password', minlength: '6' }), b = h('div', { class: 'hc-err hc-hide', role: 'alert' }), n = h('button', { class: 'hc-btn', type: 'submit', text: 'Lưu mật khẩu và vào lớp' });
+      var hien = h('input', { type: 'checkbox', style: 'width:auto;margin:0 8px 0 0' }); hien.addEventListener('change', function () { pw.type = hien.checked ? 'text' : 'password'; });
+      var dong = h('label', { style: 'display:flex;align-items:center;margin:0 0 14px;font-size:15px' }, [hien, document.createTextNode('Hiện mật khẩu')]);
+      ve([h('h1', { text: 'Tạo mật khẩu vào lớp' }), h('p', { class: 'hc-sub', text: 'Tài khoản: ' + email + '. Anh chị tự đặt một mật khẩu dễ nhớ, từ 6 ký tự trở lên. Lần sau vào lớp dùng email này và mật khẩu vừa đặt.' }),
+        h('form', { novalidate: '', bam: function (ev) {
+          ev.preventDefault(); var mk = pw.value;
+          if (mk.length < 6) return bao(b, 'Mật khẩu cần ít nhất 6 ký tự.');
+          n.disabled = true; n.textContent = 'Đang lưu…';
+          auth.confirmPasswordReset(ma, mk).then(function () { xong(email, mk); }).catch(function (x) { if (hetHan(x)) return xinThuMoi(true); n.disabled = false; n.textContent = 'Lưu mật khẩu và vào lớp'; bao(b, loi(x)); });
+        } }, [h('input', { type: 'email', autocomplete: 'username', value: email, style: 'display:none', 'aria-hidden': 'true', tabindex: '-1' }), b, h('label', { class: 'hc-f' }, [h('span', { text: 'Mật khẩu mới' }), pw]), dong, n]), PAGE()]);
+      pw.focus();
+    }).catch(function (x) {
+      if (x && x.code === 'auth/network-request-failed') return ve([h('h1', { text: 'Mạng đang chập chờn' }), h('button', { class: 'hc-btn', type: 'button', text: 'Thử lại', bam: mo }), PAGE()]);
+      xinThuMoi(true);
+    });
+  })();
+})();
+</script>
+</body>
+</html>

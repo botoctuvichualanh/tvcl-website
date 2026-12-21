@@ -45,7 +45,7 @@
         ev.preventDefault(); var e = em.value.trim();
         if (!/^\S+@\S+\.\S+$/.test(e)) return bao(b, 'Email chưa đúng dạng.');
         n.disabled = true; n.textContent = 'Đang gửi…';
-        auth.sendPasswordResetEmail(e).then(function () { bao(b, 'Đã gửi. Anh chị mở thư mới nhất từ Tử Vi Chữa Lành, xem cả mục Thư rác nhé.', true); }).catch(function (x) { bao(b, loi(x)); }).then(function () { n.disabled = false; n.textContent = 'Gửi lại'; });
+        fetch('https://script.google.com/macros/s/AKfycbzcV1xRRILc4gcuc7neQ7xeqt5Ndrl1rWEUD5CGxQEgAlqkLbiZJrVtmNgP586p6AQ0/exec', { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ viec: 'xin_thu', email: e }) }).then(function (r) { return r.json(); }).then(function (k) { if (!k.ok) throw k; bao(b, 'Nếu email này đã được mở lớp, thư từ Tử Vi Chữa Lành sẽ tới trong ít phút. Anh chị mở thư mới nhất, xem cả mục Thư rác nhé.', true); }).catch(function (x) { bao(b, loi(x)); }).then(function () { n.disabled = false; n.textContent = 'Gửi lại'; });
       } }, [b, h('label', { class: 'hc-f' }, [h('span', { text: 'Email' }), em]), n]), PAGE()]);
   }
 

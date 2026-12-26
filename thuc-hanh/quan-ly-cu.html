@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi" data-trang="quan-ly">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quản lý học viên · Tử Vi Chữa Lành</title>
+<link rel="stylesheet" href="hoc-cong.css">
+<style>
+body{margin:0;background:#f6f3ec;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#22301f}
+#ql{max-width:760px;margin:0 auto;padding:18px 14px 40px}
+#ql.rong{max-width:1180px}
+.ql-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.ql-head h1{font-size:22px;margin:0;flex:1 1 auto;color:#1f3d25}
+.ql-me{font-size:13px;color:#6b7768}
+.ql-me button,.ql-me a{color:#2e6b3a;font-weight:600;background:none;border:0;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+.ql-tim{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #cfd8cc;border-radius:10px;margin:0 0 10px;background:#fff;color:inherit}
+.ql-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ql-tab{font:inherit;font-size:14px;padding:7px 12px;border-radius:20px;border:1.5px solid #cfd8cc;background:#fff;color:#22301f;cursor:pointer}
+.ql-tab.on{background:#2e6b3a;border-color:#2e6b3a;color:#fff;font-weight:600}
+.ql-c{background:#fff;border-radius:12px;padding:14px;margin:0 0 10px;box-shadow:0 2px 10px rgba(30,50,30,.07);border-left:5px solid #cfd8cc}
+.ql-c.tt-cho_duyet{border-left-color:#e0a100}.ql-c.tt-da_duyet{border-left-color:#2e6b3a}.ql-c.tt-tu_choi,.ql-c.tt-khoa{border-left-color:#b33a2e}
+.ql-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ql-ten{font-size:17px}
+.ql-tt{font-size:12px;padding:2px 8px;border-radius:10px;background:#eef1ec;white-space:nowrap}
+.ql-info{font-size:14px;line-height:1.6;color:#4a5947;margin:6px 0 10px;word-break:break-word}
+.ql-info a{color:#2e6b3a}
+.ql-acts{display:flex;gap:8px;flex-wrap:wrap}
+.ql-b{font:inherit;font-size:15px;font-weight:600;padding:9px 14px;border-radius:9px;border:0;cursor:pointer}
+.ql-b.ok{background:#2e6b3a;color:#fff}.ql-b.no{background:#fff;color:#b33a2e;border:1.5px solid #b33a2e}
+.ql-b:disabled{opacity:.5}
+.ql-trong{color:#6b7768;text-align:center;padding:24px 0}
+@media (prefers-color-scheme:dark){body{background:#151a14;color:#e4ebe1}.ql-head h1{color:#cfe6cf}.ql-c,.ql-tab,.ql-tim{background:#1f261d;color:#e4ebe1}.ql-info{color:#b9c6b5}.ql-tt{background:#2a3327}.ql-b.no{background:transparent}}
+.ql-nav{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.ql-nav button{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:10px;border:1.5px solid #2e6b3a;background:#fff;color:#2e6b3a;cursor:pointer}
+.ql-nav button.on{background:#2e6b3a;color:#fff}
+.td-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.td-box{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 2px 10px rgba(30,50,30,.07)}
+.td-box b{display:block;font-size:24px;color:#1f3d25}.td-box span{font-size:13px;color:#6b7768}
+.td-c{background:#fff;border-radius:12px;padding:14px;margin:0 0 10px;box-shadow:0 2px 10px rgba(30,50,30,.07);display:grid;grid-template-columns:minmax(180px,1.3fr) 2fr auto;gap:12px;align-items:center}
+.td-c .nm{font-size:16px;font-weight:700}.td-c .sub{font-size:13px;color:#6b7768;line-height:1.5}
+.td-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#c9cfc5}
+.td-dot.dang{background:#2fa84f}.td-dot.nay{background:#7fbf6a}.td-dot.lau{background:#e0a100}.td-dot.chua{background:#b33a2e}
+.td-bars{display:flex;flex-direction:column;gap:5px}
+.td-bar{display:grid;grid-template-columns:70px 1fr 54px;gap:8px;align-items:center;font-size:12px;color:#4a5947}
+.td-bar i{display:block;height:8px;border-radius:5px;background:#e6ebe3;overflow:hidden}.td-bar i em{display:block;height:100%;background:#2e6b3a}
+.td-tb{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:10px;overflow:hidden;margin:0 0 16px}
+.td-tb th,.td-tb td{padding:8px 10px;border-bottom:1px solid #eef1ec;text-align:left;vertical-align:top}
+.td-tb th{background:#eef3ea;font-size:13px}
+.td-tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;white-space:nowrap}
+.td-tag.ky{background:#dcefd6;color:#24541c}.td-tag.vua{background:#eef1ec;color:#4a5947}.td-tag.luot{background:#fde9c8;color:#8a5a00}.td-tag.chua{background:#f6dcd8;color:#8c2a20}
+.td-h2{font-size:18px;margin:18px 0 8px;color:#1f3d25}
+.td-note{font-size:13px;color:#6b7768;margin:0 0 10px}
+.td-back{font:inherit;color:#2e6b3a;background:none;border:0;cursor:pointer;font-weight:600;padding:0;margin:0 0 10px}
+@media (max-width:760px){.td-c{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){.td-box,.td-c,.td-tb{background:#1f261d;color:#e4ebe1}.td-tb th{background:#2a3327}.ql-nav button{background:#1f261d}}
+</style>
+</head>
+<body>
+<div id="hoc-cong" class="hc-wrap"><div class="hc-card"><div class="hc-spin"></div><p class="hc-sub" style="text-align:center">Đang mở trang quản lý…</p></div></div>
+<div id="ql" class="hc-hide">
+  <div class="ql-head"><h1>Quản lý học viên</h1>
+    <div class="ql-me"><span class="ql-ai"></span> · <a href="index.html">Trang lớp</a> · <button type="button" class="ql-out">Đăng xuất</button></div></div>
+  <div class="ql-nav"><button type="button" data-v="duyet" class="on">Duyệt học viên</button><button type="button" data-v="theodoi">Theo dõi học</button></div>
+  <div class="ql-duyet">
+  <input class="ql-tim" type="search" placeholder="Tìm theo tên, số điện thoại, email">
+  <div class="ql-tabs"></div>
+  <div class="ql-list"></div>
+  </div>
+  <div class="ql-theodoi hc-hide"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script>window.HOC_CFG={"firebase": {"apiKey": "AIzaSyAUQn92oS-ac3WPS7UJ7Vf6IMGxdx6Tmr8", "authDomain": "tvcl-hoc-thuc-hanh.firebaseapp.com", "projectId": "tvcl-hoc-thuc-hanh", "storageBucket": "tvcl-hoc-thuc-hanh.firebasestorage.app", "messagingSenderId": "749930410181", "appId": "1:749930410181:web:3720e750b5c79e119040ac"}, "mayChuPhu": "https://script.google.com/macros/s/AKfycbyIdeoDxq0uDhI0Tw0ZBniLipvcKntasu4FUQYRo8r_YAg4B1xs85y0fbeLZSrJH72g/exec"};</script>
+<script src="hoc-quan-ly.js"></script>
+<script src="hoc-theo-doi.js"></script>
+<script src="hoc-cong.js"></script>
+</body>
+</html>

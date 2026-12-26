@@ -16,9 +16,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Noto+Serif:wght@400;500;600;700&display=swap">
   <style>
     :root {
-      --cream: #f7f1e5; --ivory: #efe3c8; --forest: #0d3b32;
-      --deep: #092d26; --ink: #20302b; --gold: #c29a4f;
-      --sage: #e3eae4; --line: #0d3b3229; --paper: #fffbf2;
+      --cream: #f7f5f0; --ivory: #f7f5f0; --forest: #197c8b;
+      --deep: #197c8b; --ink: #12454e; --lop: #5a7f2a;
+      --sage: #ffffff; --line: #197c8b33; --paper: #ffffff;
       --heading: "Cormorant Garamond", Georgia, serif;
     }
     *, *::before, *::after { box-sizing: border-box; }
@@ -26,7 +26,7 @@
     body { font-variant-numeric: lining-nums; margin: 0; background: var(--cream); color: var(--ink); font: 400 17px/1.65 "Noto Serif", Georgia, serif; }
     img { display: block; max-width: 100%; }
     a { color: inherit; }
-    :focus-visible { outline: 3px solid #ae7927; outline-offset: 4px; }
+    :focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
     h1, h2, h3, p { margin: 0; }
     h1, h2, h3, .price, .stats-grid strong, .pain > span, .pull { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
     h1, h2, h3 { font-family: var(--heading); color: var(--forest); line-height: 1.12; }
@@ -37,7 +37,7 @@
     .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
     .section { padding-block: clamp(42px, 7vw, 78px); }
     .tinted { background: var(--sage); border-block: 1px solid var(--line); }
-    .top, footer { background: var(--deep); color: var(--cream); }
+    .top, footer { background: var(--deep); color: #fff; }
     .top-inner, .foot-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-block: 14px; }
     .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; }
     .brand img { border-radius: 50%; }
@@ -47,15 +47,15 @@
     .skip:focus { transform: none; }
     .hero { background: linear-gradient(130deg, var(--ivory), var(--cream) 62%); border-bottom: 1px solid var(--line); }
     .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(24px, 5vw, 60px); align-items: center; }
-    .hero-photo { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 14px 35px #092d2621; }
+    .hero-photo { width: 100%; aspect-ratio: 5/4; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 14px 35px #12454e21; }
     .audience { font-size: 1.14rem; max-width: 44ch; }
     .quick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; margin-top: 18px; color: var(--forest); }
     .price { color: var(--forest); font-size: 1.5rem; font-weight: 700; }
-    .schedule { margin-top: 16px; padding: 10px 14px; border-left: 3px solid var(--gold); background: var(--paper); }
+    .schedule { margin-top: 16px; padding: 10px 14px; border-left: 3px solid var(--lop); background: var(--paper); }
     .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 17px; border: 1px solid var(--forest); border-radius: 6px; color: var(--forest); background: transparent; font: 600 1rem/1.35 "Noto Serif", Georgia, serif; text-decoration: none; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 8px 17px; border: 1px solid var(--lop); border-radius: 6px; color: var(--lop); background: var(--paper); font: 600 1rem/1.35 "Noto Serif", Georgia, serif; text-decoration: none; }
     .button:hover { text-decoration: underline; }
-    .primary { background: var(--gold); border-color: var(--gold); color: var(--deep); }
+    .primary { background: var(--lop); border-color: var(--lop); color: #fff; }
     .button:disabled, .button[aria-disabled="true"] { opacity: .66; cursor: default; }
     .grid { display: grid; gap: 14px; }
     .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -63,7 +63,7 @@
     .card { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); padding: clamp(15px, 2.7vw, 25px); }
     .card p, .card ul { margin-top: 8px; }
     .outcomes { list-style: none; padding: 0; }
-    .outcomes li { border-left: 3px solid var(--gold); }
+    .outcomes li { border-left: 3px solid var(--lop); }
     .lessons { display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
     .lesson { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px 18px; }
     .lesson-label { color: var(--forest); font-weight: 700; }
@@ -79,10 +79,10 @@
     #registration-form { display: grid; gap: 16px; }
     .form-fields, .form-field { display: grid; gap: 6px; }
     .form-fields { gap: 16px; }
-    .form-field label, #registration-form legend { font-weight: 700; color: var(--forest); }
+    .form-field label, #registration-form legend { font-weight: 700; color: var(--ink); }
     .form-field input, .form-field textarea {
       width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px;
-      border: 1px solid #537167; border-radius: 6px; background: #fffdf8;
+      border: 1px solid var(--forest); border-radius: 6px; background: #fff;
       color: var(--ink); font: inherit; font-size: max(16px, 1rem);
     }
     .form-field textarea { min-height: 100px; resize: vertical; }
@@ -114,27 +114,27 @@
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
       .intro { margin: 12px 0 0; padding: 0; list-style: none; max-width: 48ch; } .intro li { margin-top: 6px; } .consult { margin-top: 22px; }
     .incl { margin: 6px 0 14px; } .sticky-cta { display: none; }
-    @media (max-width: 730px) { .sticky-cta.show { display: flex; } .sticky-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 5; box-shadow: 0 6px 18px #092d2640; } footer { padding-bottom: 70px; } }
+    @media (max-width: 730px) { .sticky-cta.show { display: flex; } .sticky-cta { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 5; box-shadow: 0 6px 18px #12454e40; } footer { padding-bottom: 70px; } }
     .hero-photo { height: auto !important; aspect-ratio: 1402/1122 !important; object-fit: cover; }
     .steps { margin: 8px 0 18px; padding-inline-start: 1.4em; } .steps li { margin-top: 4px; }
-    .level { display: block; margin-top: 6px; font-size: .42em; font-weight: 600; color: var(--gold); }
-    .copy-btn { margin-left: 6px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--forest); border-radius: 6px; background: var(--paper); color: var(--forest); font: 600 .9rem/1.2 "Noto Serif", Georgia, serif; cursor: pointer; }
+    .level { display: block; margin-top: 6px; font-size: .42em; font-weight: 600; color: var(--lop); }
+    .copy-btn { margin-left: 6px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--lop); border-radius: 6px; background: var(--paper); color: var(--lop); font: 600 .9rem/1.2 "Noto Serif", Georgia, serif; cursor: pointer; }
     .sub { margin: 28px 0 14px; font-size: 1.8rem; } #cam-nhan h2 + .sub { margin-top: 0; }
 
-    .eyebrow { font-weight: 700; letter-spacing: .02em; color: #9a7533; margin-bottom: 10px; }
+    .eyebrow { font-weight: 700; letter-spacing: .02em; color: var(--lop); margin-bottom: 10px; }
     .hero h1 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); }
-    .stats-band { background: var(--deep); color: var(--cream); padding-block: 26px; }
+    .stats-band { background: var(--deep); color: #fff; padding-block: 26px; }
     .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
-    .stats-grid strong { display: block; font-family: var(--heading); font-size: 2.3rem; line-height: 1.1; color: var(--gold); }
+    .stats-grid strong { display: block; font-family: var(--heading); font-size: 2.3rem; line-height: 1.1; color: var(--lop); }
     .stats-grid span { font-size: .95rem; }
     .pain { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--line); }
-    .pain > span { font-family: var(--heading); font-size: 1.9rem; color: var(--gold); line-height: 1; min-width: 2ch; }
+    .pain > span { font-family: var(--heading); font-size: 1.9rem; color: var(--lop); line-height: 1; min-width: 2ch; }
     .pain h3 { font-size: 1.45rem; } .pain p { margin-top: 4px; }
     .bridge { margin-top: 22px; font-size: 1.15rem; font-weight: 600; color: var(--forest); }
     .checks { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px 28px; }
     .checks li { position: relative; padding-left: 34px; font-size: 1.08rem; }
-    .checks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--forest); color: var(--cream); font-size: .85rem; display: grid; place-items: center; }
-    .pull { margin: 28px 0 8px; padding: 22px 26px; border-left: 4px solid var(--gold); background: var(--paper); font-family: var(--heading); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.3; color: var(--forest); border-radius: 0 12px 12px 0; }
+    .checks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--forest); color: #fff; font-size: .85rem; display: grid; place-items: center; }
+    .pull { margin: 28px 0 8px; padding: 22px 26px; border-left: 4px solid var(--lop); background: var(--paper); font-family: var(--heading); font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.3; color: var(--forest); border-radius: 0 12px 12px 0; }
     .pull cite { display: block; margin-top: 8px; font: italic 400 .95rem/1.4 "Noto Serif", Georgia, serif; color: var(--ink); }
     .stars summary { cursor: pointer; color: var(--forest); font-weight: 600; min-height: 44px; display: list-item; padding-top: 10px; }
     .zoom-fig { margin: 18px 0 0; } .zoom-fig img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
@@ -147,10 +147,90 @@
     .foot-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
     @media (max-width: 730px) { .stats-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .checks { grid-template-columns: 1fr; } .gallery img { height: 320px; } }
     .lead { margin: -8px 0 18px; max-width: 70ch; }
-    .quote { margin: 0; } .quote blockquote { margin: 0; font-size: 1.05rem; } .quote figcaption, .note { margin-top: 10px; font-size: .94rem; color: var(--forest); }
+    .quote { margin: 0; } .quote blockquote { margin: 0; font-size: 1.05rem; } .quote figcaption, .note { margin-top: 10px; font-size: .94rem; color: var(--ink); }
   /* Mau rieng tung lop: chon trong bang dieu khien (mau_lop_*) */
-html[data-mau="cham"]{--forest:#1f3563;--deep:#121f3d;--sage:#e7ebf4;--line:#1f356329;--ink:#1e2433}
-html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d3f29;--ink:#2a1c25}
+html[data-mau="rung"]{--lop:#5a7f2a}
+html[data-mau="cham"]{--lop:#2c4c9c}
+html[data-mau="man"]{--lop:#8c1d4b}
+
+/* ===== Khung mau thuong hieu 26/12/2026 ===== */
+.brand img{border-radius:0;height:auto}
+:is(.top,.hero,.sao,footer) :focus-visible{outline-color:#fff}
+h2::before{content:"";display:block;width:56px;height:3px;background:var(--lop);margin-bottom:14px}
+.hero{background:var(--deep);color:#fff;border:0;padding-bottom:0}
+.hero h1,.hero .eyebrow,.hero .quick,.hero .price{color:#fff}
+.hero-grid{align-items:end}.hero-grid>div:first-child{padding-bottom:40px;align-self:center}
+.hero .schedule{background:transparent;border-left-color:#fff}
+.hero .button{color:#fff;border-color:#fff;background:transparent}.hero .button.primary{color:var(--deep);background:#fff}
+.mot-thay{position:relative;aspect-ratio:1/1;overflow:hidden}.mot-thay img{position:absolute;bottom:0}
+.mot-thay .vong{width:96%;left:2%;bottom:auto;top:0;opacity:.3}.mot-thay .nm{width:88%;left:6%}
+.stats-band{border-top:1px solid #fff;border-bottom:4px solid var(--lop)}.stats-grid strong{color:#fff}
+.pain>span{font-size:3.2rem;font-weight:700;line-height:.85;min-width:1.5ch}.pain{padding:22px 0;gap:18px}
+.checks{grid-template-columns:1fr;gap:0}
+.checks li{padding:18px 0 18px 36px;border-bottom:1px solid var(--line);font-size:1.2rem;font-weight:600;line-height:1.5}
+.checks li::before{content:"";left:6px;top:22px;width:9px;height:17px;border:solid var(--lop);border-width:0 4px 4px 0;border-radius:0;background:none;transform:rotate(42deg)}
+.sao{background:var(--forest);color:#fff}.sao h2,.sao h3{color:#fff}.sao h2::before{background:#fff}
+.sao .grid.three{gap:0 32px}
+.sao .card{background:transparent;border:0;border-top:1px solid #ffffff80;border-radius:0;padding:18px 0}
+.sao .note{color:#fff}.sao .pull{background:transparent;color:#fff;border-left-color:#fff;border-radius:0;padding:6px 0 6px 22px}.sao .pull cite{color:#fff}
+.bang-sao{margin:6px 0 34px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.bang-sao li{display:grid;place-items:center;text-align:center;min-height:56px;padding:4px 2px;border:1px solid #fff;border-radius:4px;font:700 1.12rem/1.1 var(--heading)}
+.bang-sao .chinh{background:#fff;color:var(--forest)}
+.chu-thich{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 12px;font-weight:600}
+.chu-thich span::before{content:"";display:inline-block;width:15px;height:15px;margin-right:8px;border:1px solid #fff;border-radius:3px;vertical-align:-2px}.chu-thich .c::before{background:#fff}
+.lessons{gap:0}
+.lesson.card{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:22px 0;grid-template-columns:96px minmax(0,1fr)}
+.lesson-label{color:var(--lop);font:700 4.2rem/.8 var(--heading);font-variant-numeric:lining-nums}
+.lesson-label small{display:block;font:600 1rem/1.2 "Noto Serif",Georgia,serif;margin-bottom:8px}
+.lesson h3{font-size:1.9rem}
+.teacher.card{overflow:hidden;padding:0 22px 0 0;grid-template-columns:190px minmax(0,1fr);align-items:stretch}
+.teacher .ph{overflow:hidden;background:var(--forest);position:relative;min-height:220px}.teacher .ph img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:auto;max-width:none;height:200px;border-radius:0}
+.teacher>div:last-child{padding-block:22px;align-self:center}
+.tinted .card:not(.lesson){background:var(--cream)}
+#cam-nhan .quotes .quote:first-child{grid-column:1/-1;background:var(--forest);border:0;padding:clamp(26px,5vw,48px)}
+#cam-nhan .quotes .quote:first-child blockquote{color:#fff;font:700 clamp(1.8rem,3.8vw,2.7rem)/1.2 var(--heading)}#cam-nhan .quotes .quote:first-child figcaption{color:#fff}
+#cam-nhan .quotes.two .quote:last-child{grid-column:1/-1}
+#dang-ky>.wrap>.price{font:700 clamp(2.8rem,7vw,4.2rem)/1.1 var(--heading);font-variant-numeric:lining-nums;margin-bottom:12px}
+.foot-links a{min-height:44px}
+.faq summary,.bridge{color:var(--ink)}
+.thanh-dk{display:none}
+@media(max-width:730px){
+.hero-grid>div:first-child{padding-bottom:0}.mot-thay{width:min(100%,420px);margin-inline:auto}
+.bang-sao{grid-template-columns:repeat(4,minmax(0,1fr))}
+.thanh-dk{position:fixed;inset:auto 0 0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 16px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--lop);transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+.thanh-dk.hien{transform:none;visibility:visible}.thanh-dk b{display:block;color:var(--forest);font-size:1.15rem;line-height:1.25}.thanh-dk span{font-size:.95rem}
+}
+@media(max-width:480px){.lesson.card{grid-template-columns:66px minmax(0,1fr)}.lesson-label{font-size:3.6rem}.teacher.card{grid-template-columns:128px minmax(0,1fr);gap:14px;padding-right:14px}.teacher .ph img{width:auto;height:170px}}
+@media(prefers-reduced-motion:reduce){.thanh-dk{transition:none}}
+
+/* ===== Tang mau lop, hai thay bang nhau 26/12/2026 18:15 ===== */
+html[data-mau="rung"]{--nhat:#f0f3ec;--vien:#d1dbc3}
+html[data-mau="cham"]{--nhat:#eceff6;--vien:#c4cde3}
+html[data-mau="man"]{--nhat:#f5ebef;--vien:#dfc0cd}
+.eyebrow,.hero .eyebrow{display:table;background:var(--lop);color:#fff;padding:7px 14px;border-radius:4px;margin-bottom:16px}
+h2::before{width:84px;height:6px;border-radius:3px}
+.lesson-label{align-self:start;width:78px;padding:10px 0 12px;border-radius:10px;background:var(--lop);color:#fff;text-align:center;font-size:3.6rem}
+.lesson-label small{color:#fff;margin-bottom:6px}
+.lesson h3,.card:not(.tuition) h3{color:var(--lop)}
+.tinted .card:not(.lesson):not(.tuition),.lessons+*{background:var(--nhat);border-color:var(--vien)}
+.form-field input,.form-field textarea{border-color:var(--lop)}.form-choice input{accent-color:var(--lop)}
+.faq summary{color:var(--lop)}
+footer{border-top:6px solid var(--lop)}
+.thanh-dk{background:var(--lop);border-top:0;color:#fff}.thanh-dk b{color:#fff}.thanh-dk .button{background:#fff;border-color:#fff;color:var(--lop)}
+:is(.eyebrow,.thanh-dk,.tuition,.stats-bar) :focus-visible{outline-color:#fff}
+
+.stats-band{background:var(--lop);border:0}
+.section.faq{background:#fff}.pain h3{font-weight:700}
+.pain>span{display:grid;place-items:center;flex:0 0 66px;height:66px;border-radius:10px;background:var(--lop);color:#fff;font-size:2.5rem;line-height:1}
+.pain h3,.sub,.gal-label{color:var(--lop)}
+section[aria-labelledby="sau-lop"]{background:var(--nhat)}.checks li{border-bottom-color:var(--vien)}.checks li::before{border-width:0 5px 5px 0}
+.sao .grid.three{gap:12px}.sao .grid.three .card{background:#fff;color:var(--ink);border-top:8px solid var(--lop);border-radius:8px;padding:18px 20px}
+.sao .grid.three .card h3{color:var(--lop)}
+.sao .pull{background:var(--lop);border-left:0;border-radius:10px;padding:22px 26px}
+#cam-nhan .quotes .quote:first-child{background:var(--lop);border-color:var(--lop)}
+.section:not(.tinted):not(.sao) .grid.three>.card{border-top:8px solid var(--lop)}
+#dang-ky>.wrap>.price{color:var(--lop)}.rules{border-left:8px solid var(--lop)!important}
+@media(max-width:480px){.lesson-label{width:62px;font-size:3rem}.lesson.card{grid-template-columns:62px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -158,7 +238,7 @@ html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d
   <header class="top">
     <div class="wrap top-inner">
       <a class="brand" href="https://tuvichualanh.com/">
-        <img src="/assets/img/logo.png" alt="" width="40" height="40">
+        <img src="/assets/img/lop/logo-trang.webp" alt="" width="40" height="40">
         Bộ Tộc Tử Vi Chữa Lành
       </a>
       <nav aria-label="Điều hướng trang khóa học">
@@ -188,7 +268,7 @@ html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d
             <a class="button" href="#lo-trinh">Xem lộ trình</a>
           </div>
         </div>
-        <img class="hero-photo" src="/assets/img/luan-nhanh-hero-thay-nhat-manh.jpg" width="1402" height="1122" alt="Thầy Nhật Mạnh, giảng viên lớp Luận Nhanh Lá Số Tử Vi">
+        <div class="mot-thay"><img class="vong" src="/assets/img/lop/vong-but.webp" alt=""><img class="nm" src="/assets/img/lop/thay-nhat-manh.webp" alt="Thầy Nhật Mạnh, giảng viên lớp Luận Nhanh Lá Số Tử Vi"></div>
       </div>
     </section>
 
@@ -226,9 +306,11 @@ html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d
       </div>
     </section>
 
-    <section class="section" aria-labelledby="vi-sao">
+    <section class="section sao" aria-labelledby="vi-sao">
       <div class="wrap">
         <h2 id="vi-sao">Học Tử Vi theo cách của Bộ tộc</h2>
+        <p class="chu-thich"><span class="c">14 chính tinh</span><span>18 trung tinh</span></p>
+        <ul class="bang-sao" aria-label="32 sao chính học trong lớp"><li class="chinh">Tử Vi</li><li class="chinh">Thiên Cơ</li><li class="chinh">Thái Dương</li><li class="chinh">Vũ Khúc</li><li class="chinh">Thiên Đồng</li><li class="chinh">Liêm Trinh</li><li class="chinh">Thiên Phủ</li><li class="chinh">Thái Âm</li><li class="chinh">Tham Lang</li><li class="chinh">Cự Môn</li><li class="chinh">Thiên Tướng</li><li class="chinh">Thiên Lương</li><li class="chinh">Thất Sát</li><li class="chinh">Phá Quân</li><li>Tả Phù</li><li>Hữu Bật</li><li>Văn Xương</li><li>Văn Khúc</li><li>Thiên Khôi</li><li>Thiên Việt</li><li>Lộc Tồn</li><li>Thiên Mã</li><li>Kình Dương</li><li>Đà La</li><li>Hỏa Tinh</li><li>Linh Tinh</li><li>Địa Không</li><li>Địa Kiếp</li><li>Hóa Lộc</li><li>Hóa Quyền</li><li>Hóa Khoa</li><li>Hóa Kỵ</li></ul>
         <div class="grid three">
           <article class="card"><h3>Có quy trình, có logic</h3><p>Luận từng bước, có công thức, có trình tự. Không học thuộc rời rạc, không cần "có căn": ai chăm học cũng học được.</p></article>
           <article class="card"><h3>Học gọn, đúng trọng tâm</h3><p>Tập trung 32 sao chính (14 chính tinh, 18 trung tinh) và quy trình luận 5 bước, đủ để bắt đầu luận một lá số.</p></article>
@@ -245,7 +327,7 @@ html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d
         <p class="lead">Kiến thức của từng phần có sẵn trong video và file PDF. 5 buổi Zoom để thầy cùng bạn ôn và thực hành trên lá số.</p>
         <ol class="lessons" role="list">
           <li class="card lesson">
-            <span class="lesson-label">Phần 1</span>
+            <span class="lesson-label"><small>Phần</small> 1</span>
             <div>
               <h3>Bắt đầu luận một lá số từ đâu?</h3>
               <ul>
@@ -259,28 +341,28 @@ html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d
             </div>
           </li>
           <li class="card lesson">
-            <span class="lesson-label">Phần 2</span>
+            <span class="lesson-label"><small>Phần</small> 2</span>
             <div>
               <h3>14 chính tinh</h3>
               <details class="stars"><summary>Xem tên 14 chính tinh</summary><p>Tử Vi, Thiên Cơ, Thái Dương, Vũ Khúc, Thiên Đồng, Liêm Trinh, Thiên Phủ, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân.</p></details>
             </div>
           </li>
           <li class="card lesson">
-            <span class="lesson-label">Phần 3</span>
+            <span class="lesson-label"><small>Phần</small> 3</span>
             <div>
               <h3>18 trung tinh</h3>
               <details class="stars"><summary>Xem tên 18 trung tinh</summary><p>Tả Phù, Hữu Bật, Văn Xương, Văn Khúc, Thiên Khôi, Thiên Việt, Lộc Tồn, Thiên Mã, Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp, và Tứ Hóa (Hóa Lộc, Hóa Quyền, Hóa Khoa, Hóa Kỵ).</p></details>
             </div>
           </li>
           <li class="card lesson">
-            <span class="lesson-label">Phần 4</span>
+            <span class="lesson-label"><small>Phần</small> 4</span>
             <div>
               <h3>Thực hành xác định cát, hung của từng cung</h3>
               <p>Tính đủ 12 cung và tìm điểm thuận lợi, khó khăn trên lá số.</p>
             </div>
           </li>
           <li class="card lesson">
-            <span class="lesson-label">Phần 5</span>
+            <span class="lesson-label"><small>Phần</small> 5</span>
             <div>
               <h3>Thực hành luận 5 bước một cung bất kỳ</h3>
               <p>Nguyên tắc kết hợp các chính tinh và trung tinh với nhau.</p>
@@ -300,7 +382,7 @@ html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d
         </div>
         <figure class="zoom-fig"><img src="/assets/img/luan-nhanh-lop-zoom-ghep.jpg" width="1800" height="1000" loading="lazy" alt="Ảnh chụp các buổi Zoom lớp Luận Nhanh cùng thầy Nhật Mạnh và học viên"><figcaption>Các buổi Zoom lớp Luận Nhanh: thầy hướng dẫn, học viên thực hành trên lá số của mình.</figcaption></figure>
         <article class="teacher card" aria-labelledby="giang-vien">
-          <img src="https://tuvichualanh.com/dangkiluanvanhan/gallery/nhat-manh.jpg" alt="Thầy Nhật Mạnh" width="132" height="132" loading="lazy">
+          <div class="ph"><img src="/assets/img/lop/thay-nhat-manh.webp" alt="Thầy Nhật Mạnh" loading="lazy"></div>
           <div>
             <h3 id="giang-vien">Thầy Nhật Mạnh</h3>
             <p>Giảng viên chính tại Bộ tộc Tử Vi Chữa Lành.</p>
@@ -420,12 +502,12 @@ html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d
       </div>
     </section>
   </main>
-  <a class="sticky-cta button primary" href="#dang-ky">Đăng ký · 666.000đ</a>
+  
 
   <footer>
     <div class="wrap foot-inner">
       <div>
-        <p class="foot-brand">Bộ Tộc Tử Vi Chữa Lành nơi đào tạo người luận giải tử vi theo triết lí chữa lành</p>
+        <p class="foot-brand">Bộ Tộc Tử Vi Chữa Lành là nơi đào tạo người luận giải Tử Vi theo triết lí chữa lành, để giúp người và để hành nghề.</p>
         <p>Lá số là bản đồ, không phải bản án</p>
       </div>
       <div class="foot-links">
@@ -435,7 +517,8 @@ html[data-mau="man"]{--forest:#4b1d3f;--deep:#2c1026;--sage:#f3e8ef;--line:#4b1d
       </div>
     </div>
   </footer>
-<script>(function(){var b=document.querySelector('.sticky-cta'),hero=document.querySelector('.hero'),dk=document.getElementById('dang-ky');if(!b||!('IntersectionObserver' in window))return;var hv=true,dv=false;function u(){b.classList.toggle('show',!hv&&!dv)}new IntersectionObserver(function(e){hv=e[0].isIntersecting;u()}).observe(hero);new IntersectionObserver(function(e){dv=e[0].isIntersecting;u()}).observe(dk);})();</script>
+<div class="thanh-dk"><div><b>666.000đ</b><span id="tdk-ngay"></span></div><a class="button primary" href="#dang-ky">Đăng ký khóa học</a></div>
+<script>(function(){var b=document.querySelector('.thanh-dk'),k=document.getElementById('khai-giang'),h=document.querySelector('.hero'),d=document.getElementById('dang-ky'),f=document.getElementById('khung-dang-ky');function ve(){var t=k.textContent.trim();document.getElementById('tdk-ngay').textContent=t.length<=12?'Khai giảng '+t:'';b.classList.toggle('hien',!f.hidden&&h.getBoundingClientRect().bottom<0&&d.getBoundingClientRect().top>innerHeight)}addEventListener('scroll',ve,{passive:true});ve()})();</script>
 <script>document.querySelectorAll('.copy-btn').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-copy'),l=b.textContent;function done(){b.textContent='Đã sao chép';setTimeout(function(){b.textContent=l},2000)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,function(){fb()})}else fb();function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}a.remove()}})});</script>
 <script>
 window.VAN_HAN_CONFIG={mode:"online",pixel:"285075021058385",endpoint:"https://script.google.com/macros/s/AKfycbwjloo8jSdLbjRa7PODE0U1TTiwiV2jViBcozII8hQ585wAyJSGu-miqEVCnXKIadSMTA/exec",controlSheet:"1TNuZTdC2IsJ0uw4DiuyUZ0JA_zWQ9qAxxI142Oi7Lh4"};

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Học thử Tử Vi 3 câu</title>
+<meta name="description" content="Làm thử 3 câu bài tập Tử Vi ngay trên lá số, có chấm và giải thích từng câu. Không cần tài khoản."><meta property="og:title" content="Học thử Tử Vi 3 câu"><meta property="og:description" content="Làm bài ngay trên lá số, web chấm và giải thích từng câu. Không cần tài khoản.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap">
+<style>
+:root{--ngoc:#197C8B;--dam:#12454E;--nga:#F7F5F0;--cam:#C44A14;--nhat:#fdeee5;--ke:#cfdcdc;--xanh:#cfe9ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--ngoc);color:#1d2f33;font:16px/1.55 "Be Vietnam Pro",Arial,sans-serif;overflow-x:clip}
+h1,h2,p,ol,ul{margin:0}main{max-width:560px;margin:auto;padding:12px 16px 32px}
+header{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:12px}header img{width:52px}header b{display:block;font-size:17px;line-height:1.3}header span{font-size:14px}
+.vach{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}.vach i{height:6px;border-radius:6px;background:#ffffff4d}.vach .r{background:#fff}
+.the{background:#fff;border-radius:14px;padding:18px 16px}.the>*+*{margin-top:12px}
+.so{font-size:14px;font-weight:700;color:var(--cam)}h1{font-size:23px;line-height:1.28;font-weight:800;color:var(--dam);margin-top:2px!important;outline:0}
+.ls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(66px,auto));gap:1px;background:var(--dam);border:2px solid var(--dam)}
+.ls>*{border:0;background:#fffdf8;color:#1d2f33;font:13px/1.25 "Be Vietnam Pro",Arial,sans-serif;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.ls button{cursor:pointer}.ls u{text-decoration:none;font-size:12px;font-weight:600;color:var(--ngoc)}
+.giua{grid-area:2/2/4/4;justify-content:center;background:var(--nga)!important;color:#4f6468!important}.giua b{font-size:18px;color:var(--ngoc)}
+.ls{position:relative}.ls .noi{position:absolute;inset:0;width:100%;height:100%;padding:0;background:none;pointer-events:none;display:block}.noi line{stroke:var(--cam);stroke-width:2;stroke-dasharray:6 5}
+.mo{color:#66777a!important;background:#f3f3ef!important}.to{background:var(--nhat)!important}.ban{background:var(--xanh)!important}
+.dung{background:var(--xanh)!important;box-shadow:inset 0 0 0 3px var(--ngoc)}.sai{background:#fbe0d3!important;border-color:var(--cam)!important;box-shadow:inset 0 0 0 3px var(--cam)!important}
+.o{border:2px solid var(--dam);background:#fffdf8;text-align:center;padding:14px;max-width:270px;margin-inline:auto}.o b{display:block;font-size:18px}.o strong{display:block;font-size:20px;color:var(--dam)}.o div{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;font-weight:600;color:var(--ngoc);margin-top:6px}
+.nho{background:var(--nga);border-radius:10px;padding:12px 14px;font-size:15px}
+.ch{display:grid;gap:8px}.ch button{font:600 16px/1.4 "Be Vietnam Pro",Arial,sans-serif;text-align:left;color:#1d2f33;background:#fff;border:1.5px solid #8fa3a6;border-radius:10px;padding:11px 14px;min-height:48px;cursor:pointer}.ch button[aria-pressed=true]{border-color:var(--ngoc);background:#e8f4f5;box-shadow:inset 0 0 0 1px var(--ngoc)}.ch small{display:block;font-size:14px;font-weight:400;margin-top:2px}
+.gt{background:var(--nga);border-radius:10px;padding:14px}.gt>b:first-child{color:var(--ngoc);font-size:17px}.gt.k>b:first-child{color:var(--cam)}.gt ol{padding-left:22px;margin-top:6px}.gt li{margin-bottom:4px}
+.nut{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;padding:10px 18px;border:2px solid var(--cam);border-radius:10px;background:var(--cam);color:#fff;font:700 17px/1.3 "Be Vietnam Pro",Arial,sans-serif;text-decoration:none;cursor:pointer}.nut:disabled{background:#e3e7e7;border-color:#e3e7e7;color:#56676a;cursor:default}.phu{background:#fff;color:var(--dam);border-color:var(--dam)}
+:focus-visible{outline:3px solid #1d2f33;outline-offset:2px}[hidden]{display:none!important}
+.chat{display:grid;gap:10px;background:var(--nga);border-radius:10px;padding:14px;font-size:15px}.chat p{background:#fff;padding:10px 14px;border-radius:12px 12px 12px 2px;margin-right:10%}.chat .t{background:var(--xanh);margin:0 0 0 10%;border-radius:12px 12px 2px 12px}.chat .t b{display:block}
+.co{padding-left:20px}.co li{margin-bottom:6px}
+</style></head><body><main>
+<header><img src="/assets/img/lop/logo-trang.webp" alt=""><div><b>Học thử lớp Nhập môn Tử Vi</b><span>3 câu, chưa biết gì cũng làm được</span></div></header>
+<div class="vach" id="vach" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="the" id="the"></div>
+</main>
+<script>{
+const the=document.getElementById('the'),vach=[...document.querySelectorAll('#vach i')];
+// lá số mẫu: cung, chính tinh, hàng, cột, trung tinh
+const C=[['Thiên Di','Cự Môn',1,1],['Tật Ách','Liêm Trinh, Thiên Tướng',1,2,'Lộc Tồn'],['Tài Bạch','Thiên Lương',1,3],['Tử Tức','Thất Sát',1,4],['Nô Bộc','Tham Lang',2,1],['Phu Thê','Thiên Đồng',2,4],['Quan Lộc','Thái Âm',3,1],['Huynh Đệ','Vũ Khúc',3,4],['Điền Trạch','Tử Vi, Thiên Phủ',4,1],['Phúc Đức','Thiên Cơ',4,2],['Phụ Mẫu','Phá Quân',4,3,'Văn Khúc'],['Mệnh','Thái Dương',4,4]];
+const giua=t=>`<div class="giua"><b>Lá số mẫu</b>${t}</div>`,at=c=>`style="grid-area:${c[2]}/${c[3]}"`;
+const gt=(ok,h)=>`<div class="gt${ok?'':' k'}"><b>${ok?'Đúng rồi!':'Chưa đúng.'}</b> ${h}</div>`;
+const dau=(n,t)=>`<p class="so">Câu ${n} trên 3</p><h1 tabindex="-1">${t}</h1>`;
+const $=s=>the.querySelector(s),$$=s=>[...the.querySelectorAll(s)];
+const mo=(n,h)=>{vach.forEach((v,i)=>v.className=i<n?'r':'');the.innerHTML=h;scrollTo(0,0)};
+const tiep=(chu,f)=>{const b=$('#tiep');b.hidden=false;b.disabled=false;b.textContent=chu;b.onclick=()=>{f();$('h1').focus()}};
+const lo=()=>$('#gt').scrollIntoView({block:'nearest'});
+
+function cau1(){mo(1,dau(1,'Bấm vào cung Mệnh trên lá số')+`<p>12 ô quanh viền là 12 cung. Mỗi cung nói về một chuyện trong đời.</p><div class="ls">${giua('Bấm thẳng vào ô')}${C.map(c=>`<button type="button" data-c="${c[0]}" ${at(c)}><b>${c[0]}</b>${c[1]}</button>`).join('')}</div><div id="gt" aria-live="polite"></div><button class="nut" id="tiep" hidden></button>`);
+ let xong=false;$$('.ls button').forEach(o=>o.onclick=()=>{if(xong)return;$$('.ls button').forEach(x=>x.className='');xong=o.dataset.c==='Mệnh';o.className=xong?'dung':'sai';
+ $('#gt').innerHTML=xong?gt(1,'Cung Mệnh cho biết bản chất của mình: tính cách, ưu điểm, nhược điểm. Cầm lá số lên, việc đầu tiên là tìm cung này.'):gt(0,`Bạn vừa bấm cung ${o.dataset.c}. Ô cần tìm có chữ Mệnh, nằm ở hàng dưới cùng. Bấm lại thử nhé.`);if(xong)tiep('Sang câu 2',cau2);lo()})}
+
+const S=[['Tả Phù',1,'Có trong danh sách, cặp Tả Phù, Hữu Bật.'],['Thiên Đồng',0,'Đây là chính tinh, không phải cát tinh.'],['Thiên Việt',1,'Có trong danh sách, cặp Thiên Khôi, Thiên Việt.'],['Hóa Quyền',0,'Không có trong danh sách 6 cát tinh nên bỏ qua.']];
+function cau2(){mo(2,dau(2,'Cung Phu Thê này có những cát tinh nào?')+`<p class="nho"><b>6 cát tinh, nhớ theo 3 cặp:</b><br>Tả Phù, Hữu Bật<br>Thiên Khôi, Thiên Việt<br>Văn Xương, Văn Khúc</p><div class="o"><b>Phu Thê</b><strong>Thiên Đồng</strong><div><span>Tả Phù</span><span>Thiên Việt</span><span>Hóa Quyền</span></div></div><p>Dò từng sao theo danh sách rồi chọn. Có thể chọn nhiều đáp án.</p><div class="ch">${S.map((s,i)=>`<button type="button" aria-pressed="false" data-i="${i}">${s[0]}</button>`).join('')}</div><div id="gt" aria-live="polite"></div><button class="nut" id="tiep" disabled>Kiểm tra đáp án</button>`);
+ const b=$$('.ch button');b.forEach(o=>o.onclick=()=>{o.setAttribute('aria-pressed',o.getAttribute('aria-pressed')!=='true');$('#tiep').disabled=!b.some(x=>x.getAttribute('aria-pressed')==='true')});
+ $('#tiep').onclick=()=>{let ok=true;b.forEach((o,i)=>{const chon=o.getAttribute('aria-pressed')==='true',d=!!S[i][1];if(chon!==d)ok=false;o.disabled=true;if(d)o.className='dung';else if(chon)o.className='sai';const m=document.createElement('small');m.textContent=(d&&!chon?'Bạn sót sao này. ':'')+S[i][2];o.append(m)});
+ $('#gt').innerHTML=gt(ok,'Cung này có 2 cát tinh là Tả Phù và Thiên Việt. Dưới mỗi đáp án có ghi vì sao đúng, vì sao sai.');tiep('Sang câu 3',cau3);lo()}}
+
+const N={'Phụ Mẫu':'ban','Tật Ách':'to','Tử Tức':'to','Nô Bộc':'to'};
+const D=['Thuận lợi, vì chỉ có cát tinh','Lẫn lộn, vì có cả cát tinh và hung tinh','Khó khăn, vì chỉ có hung tinh'];
+// nối từ mép ô Phụ Mẫu tới góc, cạnh trong của 3 ô kia; ô giữa để trống nên nét không cắt chữ
+function noi(){const s=$('.noi');if(!s)return;const g=$('.ls').getBoundingClientRect(),k=$('.giua').getBoundingClientRect(),x=k.left-g.left-2,y=k.top-g.top-2,w=k.width,h=k.height;
+ s.innerHTML=[[x+w*.25,y],[x+w,y],[x,y+h*.25]].map(d=>`<line x1="${x+w*.75}" y1="${y+h}" x2="${d[0]}" y2="${d[1]}"/>`).join('')}
+addEventListener('resize',noi);
+function cau3(){mo(3,dau(3,'Cung Phụ Mẫu này thuận lợi hay khó khăn?')+`<p>Xem một cung thì phải nhìn 4 cung. Web đã tô màu sẵn cho bạn.</p><div class="ls"><div class="giua"></div>${C.map(c=>`<div class="${N[c[0]]||'mo'}" ${at(c)}><b>${c[0]}</b>${N[c[0]]?c[1]+(c[4]?`<u>${c[4]}</u>`:''):''}</div>`).join('')}<svg class="noi" aria-hidden="true"></svg></div><p style="font-size:14px;margin-top:8px">Ô xanh là cung đang xem. Đường nét đứt nối tới 3 cung cần nhìn kèm.</p><p class="nho"><b>Cát tinh:</b> Tả Phù, Hữu Bật, Thiên Khôi, Thiên Việt, Văn Xương, Văn Khúc<br><b>Hung tinh:</b> Kình Dương, Đà La, Hỏa Tinh, Linh Tinh, Địa Không, Địa Kiếp</p><div class="ch">${D.map(d=>`<button type="button">${d}</button>`).join('')}</div><div id="gt" aria-live="polite"></div><button class="nut" id="tiep" hidden></button>`);
+ noi();document.fonts?.ready.then(noi);const b=$$('.ch button');b.forEach((o,i)=>o.onclick=()=>{b.forEach(x=>x.disabled=true);b[0].className='dung';if(i)o.className='sai';
+ $('#gt').innerHTML=gt(!i,'Mình xét theo 3 bước:<ol><li>Nhìn 4 cung: Phụ Mẫu, Tật Ách, Tử Tức, Nô Bộc.</li><li>Dò sao: có Văn Khúc là cát tinh. Lộc Tồn không nằm trong hai danh sách nên bỏ qua. Không có hung tinh nào.</li><li>Chỉ có cát tinh, chưa đủ 2 cặp. Trường hợp này gọi là Cát cách, là một cung tốt.</li></ol>');tiep('Xem tiếp',het);lo()})}
+
+function het(){mo(3,`<h1 tabindex="-1">Bạn vừa học xong 3 câu theo đúng cách của lớp</h1><p>Câu cuối là cách xét một cung ở chương 7. Vào lớp, bạn học lần lượt 9 chương, chương nào cũng có bài tập trên lá số như vừa rồi.</p><h2 style="font-size:18px;color:var(--dam)">Làm sai mà vẫn chưa hiểu thì sao?</h2><p>Bạn hỏi trong nhóm Zalo của lớp, có thầy giải đáp.</p><div class="chat"><span>Ví dụ minh họa</span><p>Thầy ơi, sao Lộc Tồn lại bỏ qua ạ?</p><p class="t"><b>Giải đáp</b>Ở bước này mình chỉ đếm 6 cát tinh và 6 hung tinh. Lộc Tồn không nằm trong hai danh sách đó nên chưa tính.</p></div>
+<div class="nho"><b>Lớp Nhập môn Tử Vi</b><br>Học phí 600.000đ. Ưu đãi mở lớp cho 100 học viên đầu tiên: <b>199.000đ</b><ul class="co" style="margin-top:6px"><li>9 chương học trên web, có hình và bài tập</li><li>Nhóm Zalo có thầy giải đáp</li><li>Tặng 1 buổi Zoom, thầy hướng dẫn trên chính lá số của bạn</li></ul></div>
+<a class="nut" href="https://m.me/361570086393">Nhắn page tư vấn tiếp</a><a class="nut phu" href="/lop-nhap-mon/">Xem trọn lớp học</a><button class="nut phu" id="lai" style="border-color:transparent">Làm lại 3 câu</button>`);$('#lai').onclick=cau1}
+cau1();
+}</script></body></html>

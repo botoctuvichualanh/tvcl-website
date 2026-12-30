@@ -84,7 +84,7 @@ details{border-top:1px solid var(--ke);padding:4px 0}summary{cursor:pointer;font
 <div hidden aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
 <label class="ch"><input type="checkbox" name="consent" required>Tôi đồng ý để Bộ tộc liên hệ với tôi về lớp Nhập môn.</label>
 <button class="nut cam" type="submit">Đăng ký, sang bước chuyển khoản</button><p id="kq" role="status" aria-live="polite" hidden></p>
-<p class="nh">Thông tin chỉ dùng để mở tài khoản và liên hệ về lớp học.</p></form>
+<p class="nh">Thông tin dùng để mở tài khoản, liên hệ về lớp học và đo hiệu quả quảng cáo trên Facebook.</p></form>
 <p style="margin-top:18px">Muốn hỏi trước khi đăng ký thì nhắn page hoặc Zalo.</p><div class="nuts" style="margin-top:12px"><a class="nut vien" href="https://m.me/361570086393">Nhắn page</a><a class="nut vien" href="https://zalo.me/0823991491">Nhắn Zalo</a></div></div></div></section>
 
 <section class="b"><div class="w"><h2 style="margin-bottom:20px">Câu hỏi thường gặp</h2>
@@ -123,8 +123,9 @@ const xet=()=>{const v=e.phone.value.trim(),d=v.replace(/\D/g,'');e.name.setCust
 f.oninput=()=>{xet();if(!ban)bao('')};
 f.onsubmit=async ev=>{ev.preventDefault();if(ban)return;xet();if(!f.reportValidity())return;if(!that){location.assign(CK);return}
 const u=new URLSearchParams(location.search),p={viec:'dang_ky_nhap_mon',name:e.name.value.trim(),phone:e.phone.value.trim(),email:e.email.value.trim(),level:e.level.value,wish:e.wish.value.trim(),website:e.website.value,consent:e.consent.checked};
-for(const k of ['utm_source','utm_campaign','utm_content'])p[k]=(u.get(k)||'').slice(0,80);
-const ky=JSON.stringify(p);if(!cu||cu.ky!==ky)cu={ky,id:crypto.randomUUID()};p.id=cu.id;ban=true;const n=f.querySelector('[type=submit]');n.disabled=true;bao('Đang gửi…');
+for(const k of ['utm_source','utm_campaign','utm_content'])p[k]=(u.get(k)||'').slice(0,80);p.k=(u.get('k')||'').slice(0,20);
+const ck=n=>(document.cookie.match('(?:^|; )'+n+'=([^;]*)')||[])[1]||'';
+const ky=JSON.stringify(p);if(!cu||cu.ky!==ky)cu={ky,id:crypto.randomUUID()};p.id=cu.id;p.fbp=ck('_fbp');p.fbc=ck('_fbc');p.ua=navigator.userAgent.slice(0,300);ban=true;const n=f.querySelector('[type=submit]');n.disabled=true;bao('Đang gửi…');
 const c=new AbortController(),h=setTimeout(()=>c.abort(),25000);
 try{const r=await fetch('https://script.google.com/macros/s/AKfycbzcV1xRRILc4gcuc7neQ7xeqt5Ndrl1rWEUD5CGxQEgAlqkLbiZJrVtmNgP586p6AQ0/exec',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p),signal:c.signal}),d=await r.json();if(!d.ok||d.id!==p.id)throw 0;
 bao('Đã nhận đăng ký. Đang sang trang chuyển khoản…');if(typeof window.fbq==='function'&&!d.da_co){const m={content_name:'Nhập môn Tử Vi',content_ids:['nhap-mon'],value:199000,currency:'VND'};fbq('track','Lead',m,{eventID:'lead-'+p.id});fbq('track','CompleteRegistration',m,{eventID:'reg-'+p.id})}

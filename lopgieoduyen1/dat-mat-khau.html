@@ -11,7 +11,7 @@
 </head>
 <body>
 <div class="hc-wrap"><div class="hc-card">
-<div class="hc-logo"><img src="/assets/img/logo.png" alt="Logo Tử Vi Chữa Lành" width="52" height="52"><span><strong>Tử Vi Chữa Lành</strong>Lớp tặng · Tự học Tử Vi</span></div>
+<div class="hc-logo"><img src="/assets/img/logo.png" alt="Logo Tử Vi Chữa Lành" width="52" height="52"><span><strong>Tử Vi Chữa Lành</strong>Lớp Nhập môn Tử Vi</span></div>
 <div id="o"><div class="hc-spin"></div><p class="hc-sub" style="text-align:center">Đang mở…</p></div>
 </div></div>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
@@ -31,7 +31,7 @@
       'auth/too-many-requests': 'Thử nhiều lần quá. Anh chị đợi vài phút rồi thử lại.', 'auth/invalid-email': 'Email chưa đúng dạng.' }[(e && e.code) || ''] || 'Chưa làm được. Anh chị thử lại, nếu vẫn lỗi thì nhắn page nhé.';
   }
   function hetHan(e) { return /expired-action-code|invalid-action-code/.test((e && e.code) || ''); }
-  var PAGE = function () { return h('div', { class: 'hc-links' }, [h('a', { class: 'hc-lk', href: LOP, text: 'Đã có mật khẩu? Vào lớp' }), h('a', { class: 'hc-lk', href: 'https://m.me/1425074807353588', text: 'Cần giúp? Nhắn page' })]); };
+  var PAGE = function () { return h('div', { class: 'hc-links' }, [h('a', { class: 'hc-lk', href: LOP, text: 'Đã có mật khẩu? Vào lớp' }), h('a', { class: 'hc-lk', href: 'https://m.me/361570086393', text: 'Cần giúp? Nhắn page' })]); };
 
   firebase.initializeApp({ apiKey: 'AIzaSyAHFfMYNjp55vwEmo7NfQZk_eRJq6g7bWk', authDomain: 'tvcl-lop-tang.firebaseapp.com', projectId: 'tvcl-lop-tang', appId: '1:335299435152:web:ec19d21a9453dd3f5dd615' });
   var auth = firebase.auth(); auth.languageCode = 'vi';
@@ -40,7 +40,7 @@
   function xinThuMoi(coMa) {
     var em = h('input', { type: 'email', autocomplete: 'email', inputmode: 'email' }), b = h('div', { class: 'hc-err hc-hide', role: 'alert' }), n = h('button', { class: 'hc-btn', type: 'submit', text: 'Gửi thư mới' });
     ve([h('h1', { text: coMa ? 'Link này đã dùng hoặc hết hạn' : 'Tạo mật khẩu vào lớp' }),
-      h('p', { class: 'hc-sub', text: (coMa ? 'Nếu đã tạo mật khẩu rồi, anh chị bấm "Vào lớp" bên dưới. Nếu chưa, ' : 'Anh chị ') + 'nhập email đã gửi cho page để nhận thư mới.' }),
+      h('p', { class: 'hc-sub', text: (coMa ? 'Nếu đã tạo mật khẩu rồi, anh chị bấm "Vào lớp" bên dưới. Nếu chưa, ' : 'Anh chị ') + 'nhập email đã đăng ký lớp để nhận thư mới.' }),
       h('form', { novalidate: '', bam: function (ev) {
         ev.preventDefault(); var e = em.value.trim();
         if (!/^\S+@\S+\.\S+$/.test(e)) return bao(b, 'Email chưa đúng dạng.');
